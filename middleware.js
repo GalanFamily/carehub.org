@@ -6,10 +6,17 @@
 // point HOLDING at it and add it to OPEN to bring it back.) Every other host (dev.carehub.org, preview
 // deployments, anything unexpected) requires HTTP Basic auth with the password
 // in the DEV_GATE_PASSWORD environment variable, and is refused if it is unset.
+// mingo.carehub.org and trellis.carehub.org are brand studies of the dev page:
+// behind the same password, each showing its own page at "/".
 export const config = { matcher: "/:path*" };
 
 const HOLDING = {
   "maple.carehub.org": "/under-construction.html",
+};
+
+const BRAND = {
+  "mingo.carehub.org": "/mingo.html",
+  "trellis.carehub.org": "/trellis.html",
 };
 
 // Public hostnames that forward to maple.carehub.org for now.
@@ -61,11 +68,15 @@ export default function middleware(request) {
       let decoded = "";
       try { decoded = atob(auth.slice(6)); } catch (e) { decoded = ""; }
       const password = decoded.slice(decoded.indexOf(":") + 1);
-      if (safeEqual(password, expected)) return;
+      if (safeEqual(password, expected)) {
+        const page = BRAND[host];
+        if (page && (url.pathname === "/" || url.pathname === "/index.html")) return rewriteTo(request, page);
+        return;
+      }
     }
   }
   return new Response("Authentication required", {
     status: 401,
-    headers: { "WWW-Authenticate": 'Basic realm="Maple dev", charset="UTF-8"', "Cache-Control": "no-store" },
+    headers: { "WWW-Authenticate": `Basic realm="${BRAND[host] ? "Preview" : "Maple dev"}", charset="UTF-8"`, "Cache-Control": "no-store" },
   });
 }
