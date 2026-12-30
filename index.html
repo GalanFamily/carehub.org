@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Maple — A nonprofit Community Care Hub</title>
-<meta name="description" content="Maple is a nonprofit Community Care Hub. We care for people directly and help community partners connect with health plans." />
+<meta name="description" content="Maple is a nonprofit Community Care Hub. We support community organizations and agencies with the contracting, billing, data, and quality work health plans require." />
 <meta name="robots" content="noindex" />
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/assets/favicon.png?v=4">
@@ -50,7 +50,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--maple);outline-offs
 .pill i{width:6px;height:6px;border-radius:50%;background:var(--maple)}
 h1{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;text-transform:lowercase;font-size:clamp(44px,8vw,104px);line-height:.95;letter-spacing:-.025em;margin-top:26px}
 h1 em,h2 em{font-style:italic;color:var(--maple)}
-.lede{margin-top:30px;max-width:40em;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:#44403c}
+.lede{margin-top:30px;max-width:34em;font-size:clamp(19px,1.9vw,23px);line-height:1.55;color:#44403c}
+.lede b{font-weight:600;color:var(--maple)}
 .hero .actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
 
 /* Sections */
@@ -60,13 +61,7 @@ section.warm{background:var(--warm)}
 h2{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;text-transform:lowercase;font-size:clamp(32px,4.6vw,58px);line-height:.98;letter-spacing:-.02em;margin-top:14px}
 .intro{margin-top:18px;max-width:42em;font-size:17px;color:var(--muted)}
 
-/* What we do */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
-.card.cream{background:var(--cream);border-color:rgba(168,52,26,.15)}
 .num{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:22px;color:var(--maple);line-height:1}
-.card h3{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;text-transform:lowercase;font-size:clamp(22px,2.4vw,28px);line-height:1.1;margin-top:16px}
-.card p{margin-top:12px;font-size:15.5px;color:var(--muted)}
 
 /* Definition */
 .def{margin-top:34px;max-width:24em;font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(24px,3.1vw,38px);line-height:1.25;letter-spacing:-.01em}
@@ -143,7 +138,6 @@ footer h2 em{color:var(--amber-soft)}
   .top nav{display:none}
   .hero{padding:64px 0 60px}
   section{padding:64px 0}
-  .two{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;padding:20px 0}
   .four{grid-template-columns:1fr}
   footer{padding:60px 0 30px}
@@ -157,7 +151,6 @@ footer h2 em{color:var(--amber-soft)}
   <div class="inner">
     <a class="lockup" href="#top" aria-label="Maple home"><span class="leaf" aria-hidden="true"></span><span class="word">maple<sup>™</sup></span></a>
     <nav aria-label="Sections">
-      <a href="#what">What we do</a>
       <a href="#hub">What a hub is</a>
       <a href="#model">The model</a>
       <a href="#california">In California</a>
@@ -172,7 +165,7 @@ footer h2 em{color:var(--amber-soft)}
   <div class="inner">
     <div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>
     <h1>whole care, for the <br><em>whole community.</em></h1>
-    <p class="lede">Maple is a nonprofit Community Care Hub. We care for people directly, and we help community partners connect with health plans.</p>
+    <p class="lede">We support community organizations and agencies with the contracting, billing, data, and quality work health plans require, through our contracts or their own.</p>
     <div class="actions">
       <a class="btn solid" href="#model">See the model</a>
       <a class="btn ghost" href="#hub">What is a Community Care Hub?</a>
@@ -180,30 +173,11 @@ footer h2 em{color:var(--amber-soft)}
   </div>
 </div>
 
-<section id="what" class="warm">
-  <div class="inner">
-    <div class="eyebrow">What we do</div>
-    <h2>two things, <em>one team.</em></h2>
-    <div class="two">
-      <div class="card">
-        <div class="num">01</div>
-        <h3>Whole person care</h3>
-        <p>A physician and community health workers coordinate medical, behavioral, and social care for people in the neighborhood.</p>
-      </div>
-      <div class="card cream">
-        <div class="num">02</div>
-        <h3>A hub for community partners</h3>
-        <p>We support community organizations and agencies with the contracting, billing, data, and quality work health plans require, through our contracts or their own.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="hub">
   <div class="inner">
     <div class="eyebrow">Definition</div>
     <h2>what is a community <em>care hub?</em></h2>
-    <p class="def">A community care hub is the <b>bridge</b> between health plans and the community partners already caring for people. It handles the contracting, billing, data, and quality work, so health care dollars reach the people doing the work.</p>
+    <p class="def">A community care hub is the <b>bridge</b> between health plans and the community partners already caring for people, so health care dollars reach the people doing the work.</p>
 
     <div class="voices">
       <div class="voice">
@@ -232,7 +206,7 @@ footer h2 em{color:var(--amber-soft)}
     <p class="intro">Community partners can work through the hub's contracts or hold their own. Either way, the hub carries the administrative work and supports quality.</p>
 
     <div class="model" role="group" aria-labelledby="model-desc">
-      <p id="model-desc" class="sr">Diagram: health plans and public agencies contract with and pay Maple, the hub, or contract directly with community partners that Maple supports. Maple pays, trains and supports community partners, who send claims and data back. Maple reports outcomes to the health plans. Maple and its partners serve people and families.</p>
+      <p id="model-desc" class="sr">Diagram: health plans and public agencies contract with and pay Maple, the hub, or contract directly with community partners that Maple supports. Maple pays, trains and supports community partners, who send claims and data back. Maple reports outcomes to the health plans. Community partners serve people and families.</p>
 
       <div class="node">
         <div class="eyebrow quiet">Who pays</div>
@@ -248,8 +222,10 @@ footer h2 em{color:var(--amber-soft)}
         <div class="eyebrow">The hub</div>
         <span class="lockup"><span class="leaf" aria-hidden="true"></span><span class="word">maple<sup>™</sup></span></span>
         <ul>
-          <li>Contracting, billing, data, quality</li>
-          <li>Direct care</li>
+          <li>Contracting and network</li>
+          <li>Billing and payment</li>
+          <li>Data and reporting</li>
+          <li>Quality and training</li>
         </ul>
       </div>
 
