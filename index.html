@@ -59,6 +59,7 @@ section{padding:88px 0}
 section.tint{background:var(--paper-2)}
 section.warm{background:var(--warm)}
 h2{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;text-transform:lowercase;font-size:clamp(32px,4.6vw,58px);line-height:.98;letter-spacing:-.02em;margin-top:14px}
+h2.first{margin-top:0}
 .intro{margin-top:18px;max-width:42em;font-size:17px;color:var(--muted)}
 
 .num{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:22px;color:var(--maple);line-height:1}
@@ -73,6 +74,7 @@ h2{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-
 .voice a:hover{color:var(--maple)}
 
 /* Services */
+h2 + .lead{margin-top:30px}
 .lead{margin-top:16px;max-width:30em;font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(22px,2.7vw,32px);line-height:1.28;letter-spacing:-.01em}
 .note{margin-top:22px;font-size:13.5px;color:var(--quiet);max-width:60em}
 .note a{color:var(--quiet)}.note a:hover{color:var(--maple)}
@@ -150,7 +152,7 @@ footer h2 em{color:var(--amber-soft)}
 
 <section id="means" class="warm">
   <div class="inner">
-    <div class="eyebrow">Why it matters</div>
+    <h2 class="first">why it <em>matters.</em></h2>
     <p class="lead">Meeting people “where they are” is best done by organizations already embedded where they live and work. Those same organizations face the highest barriers to taking part in Medi-Cal. A hub lowers them.</p>
     <div class="trio">
       <div class="aud"><div class="eyebrow">For residents</div><p>Continuity with the providers they know, and new services through organizations they already trust.</p></div>
@@ -162,8 +164,7 @@ footer h2 em{color:var(--amber-soft)}
 
 <section id="hub">
   <div class="inner">
-    <div class="eyebrow">Definition</div>
-    <h2>what is a community <em>care hub?</em></h2>
+    <h2 class="first">what is a community <em>care hub?</em></h2>
     <p class="def">A community care hub is the <b>bridge</b> between health plans and the community partners already caring for people, so health care dollars reach the people doing the work.</p>
 
     <div class="voices">
