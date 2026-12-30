@@ -82,9 +82,10 @@ h2{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-
 .fn .num{font-size:15px;flex:none;width:1.6em}
 
 /* Audiences */
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.aud{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;min-height:230px}
-.aud p{margin-top:auto;padding-top:28px;font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(19px,1.9vw,23px);line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.aud{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.aud .eyebrow{font-size:10px}
+.aud p{margin-top:8px;font-size:15px;line-height:1.5;color:#44403c}
 
 /* California */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
@@ -107,7 +108,6 @@ footer h2 em{color:var(--amber-soft)}
 @media (max-width:960px){
   .voices{grid-template-columns:1fr;gap:26px}
   .trio{grid-template-columns:1fr}
-  .aud{min-height:0}
 }
 @media (max-width:720px){
   .top nav{display:none}
@@ -151,8 +151,7 @@ footer h2 em{color:var(--amber-soft)}
 <section id="means" class="warm">
   <div class="inner">
     <div class="eyebrow">Why it matters</div>
-    <h2>what the model <em>makes possible.</em></h2>
-    <p class="intro">Meeting people “where they are” is best done by organizations already embedded where they live and work. Those same organizations face the highest barriers to taking part in Medi-Cal. A hub lowers them.</p>
+    <p class="lead">Meeting people “where they are” is best done by organizations already embedded where they live and work. Those same organizations face the highest barriers to taking part in Medi-Cal. A hub lowers them.</p>
     <div class="trio">
       <div class="aud"><div class="eyebrow">For residents</div><p>Continuity with the providers they know, and new services through organizations they already trust.</p></div>
       <div class="aud"><div class="eyebrow">For community partners</div><p>Lower administrative barriers and risk, with support through the move from grant funding into Medi-Cal.</p></div>
