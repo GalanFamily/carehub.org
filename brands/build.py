@@ -110,10 +110,10 @@ XLATE = '''<table class="xlate">
     '''
 cb = make_body("CareHub", carehub_symbol, PIPES, word='<span class="word">care<b>hub</b></span>')
 cb = rep(cb, 'work <em>with carehub.</em>', 'work <em>with CareHub.</em>')
-# "by maple" endorsement under the wordmark ties this study back to Maple.
-cb = rep(cb, '<span class="word">care<b>hub</b></span>',
-  '<span class="word"><span>care<b>hub</b></span><span class="by">by <i class="leaf" aria-hidden="true"></i><b>maple</b></span></span>', 2)
-cb = rep(cb, 'aria-label="CareHub home"', 'aria-label="CareHub by Maple home"')
+# "by maple" endorsement sits beside the hero pill (not on the logo) and in the footer line.
+BY = '<span class="by">by <i class="leaf" aria-hidden="true"></i><b>maple</b></span>'
+cb = rep(cb, '<div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>',
+  '<div class="pillrow"><div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>%s</div>' % BY)
 cb = rep(cb, 'CareHub · © 2026', 'CareHub by Maple · © 2026')
 cb = rep(cb, '<h1>whole care, for the <br><em>whole community.</em></h1>', '<h1>Managed care, <br><em>translated.</em></h1>')
 a, z = cb.index('<div class="four">'), cb.index('<p class="note">')
