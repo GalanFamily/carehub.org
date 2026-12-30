@@ -10,15 +10,17 @@ def rep(s, old, new, n=1):
 
 LOGO = '<svg class="logo" aria-hidden="true"><use href="#mark"/></svg>'
 
-def make_body(name, symbol, hero_art=""):
+def make_body(name, symbol, hero_art="", logo=LOGO, word=None, main_art=""):
     b = body
     b = rep(b, '<span class="leaf mark" aria-hidden="true"></span>', '<svg class="mark" aria-hidden="true"><use href="#mark"/></svg>')
-    b = rep(b, '<span class="leaf" aria-hidden="true"></span>', LOGO, 2)
-    b = rep(b, 'maple<sup>™</sup>', name.lower(), 2)
+    b = rep(b, '<span class="leaf" aria-hidden="true"></span>', logo, 2)
+    b = rep(b, '<span class="word">maple<sup>™</sup></span>', word or '<span class="word">%s</span>' % name.lower(), 2)
     b = rep(b, 'aria-label="Maple home"', 'aria-label="%s home"' % name)
     b = rep(b, 'work <em>with maple.</em>', 'work <em>with %s.</em>' % name.lower())
     b = rep(b, 'Maple · © 2026', '%s · © 2026' % name)
     b = rep(b, '<body>\n', '<body>\n<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s</defs></svg>\n' % symbol)
+    if main_art:
+        b = rep(b, '</main>', '%s\n</main>' % main_art)
     if hero_art:
         b = rep(b, '<div class="hero">\n', '<div class="hero">\n  %s\n' % hero_art)
     assert not re.search(r'maple', b, re.I), re.findall(r'.{30}maple.{20}', b, re.I)
@@ -54,12 +56,26 @@ FLAMINGO = ('<g fill="currentColor" stroke="currentColor" stroke-linecap="round"
   '<path d="M25 48V84" fill="none" stroke-width="2.8"/>'
   '<path d="M31 48L39 59L28.5 62.5" fill="none" stroke-width="2.8"/>'
   '</g>')
+# The wordmark: the flamingo stands in for the letter i (its leg is the stem, its head the dot).
+MINGO_WORD = ('<span class="word" role="img" aria-label="mingo">m<svg class="bird" viewBox="0 0 54 100" aria-hidden="true">'
+  '<g fill="currentColor" stroke="currentColor" stroke-linejoin="round">'
+  '<ellipse cx="20" cy="53" rx="15.5" ry="10.5" transform="rotate(-14 20 53)" stroke="none"/>'
+  '<path d="M8 55L0 64L13 61Z" stroke-width="1.5"/>'
+  '<path d="M31 50C44 48 46 36 38 31.5C31 27.5 32 19 40.5 19" fill="none" stroke-width="7.4" stroke-linecap="round"/>'
+  '<circle cx="41.5" cy="20.6" r="5.2" stroke="none"/>'
+  '<path d="M44.5 17.2C49.5 17.4 52.6 20 52 24.5C51.7 26.9 50.5 28.6 49 29.6C49.3 26.4 47.8 24.6 44.2 24.2Z" stroke-width="1"/>'
+  '<path d="M19 60V100" fill="none" stroke-width="10"/>'
+  '<path d="M26 61L33 71L25 74" fill="none" stroke-width="4.6" stroke-linecap="round"/>'
+  '</g></svg>ngo</span>')
+# The page-size background bird: same drawing, with the standing leg running down the page.
+BIG_BIRD = '<svg class="bigbird" viewBox="0 0 64 80" aria-hidden="true">%s</svg>' % FLAMINGO.replace('M25 48V84', 'M25 48V900')
+assert 'V900' in BIG_BIRD
 mingo_symbol = '<symbol id="mark" viewBox="0 0 64 80">%s</symbol>' % FLAMINGO
 open(repo + "/assets/mingo-icon.svg", "w", encoding="utf-8").write(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 80 80"><rect x="-8" width="80" height="80" rx="18" fill="#FFE8E3"/><g color="#E9476C" transform="translate(4 5) scale(.88)">%s</g></svg>\n' % FLAMINGO)
 mingo = head("Mingo", "mingo-icon.svg",
   "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap",
-  open(sys.argv[2] + "/mingo.css", encoding="utf-8").read() + BASE) + make_body("Mingo", mingo_symbol, '<svg class="art" aria-hidden="true"><use href="#mark"/></svg>')
+  open(sys.argv[2] + "/mingo.css", encoding="utf-8").read() + BASE) + make_body("Mingo", mingo_symbol, logo="", word=MINGO_WORD, main_art=BIG_BIRD)
 open(repo + "/mingo.html", "w", encoding="utf-8").write(mingo)
 
 # ---------- trellis ----------

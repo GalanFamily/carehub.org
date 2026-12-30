@@ -1,9 +1,11 @@
 /* mingo: lagoon ink on near-white, rose as the accent, soft flamingo */
 :root{--ink:#14333A;--paper:#FFFBF9;--paper-2:#FBEFEB;--warm:#FFFFFF;--accent:#D23E66;--accent-deep:#B1264D;--soft:#FBD5CE;--dot:#D23E66;--line:#EFE2DD;--rule:rgba(20,51,58,.13);--text:#3F5257;--quiet:#75878B;--foot:#14333A;--bar:rgba(255,251,249,.92);--r-btn:999px;--body:'DM Sans',system-ui,-apple-system,sans-serif;--display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif}
-.lockup .logo{width:24px;height:30px}
-.word{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.035em}
+.word{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.035em;white-space:nowrap}
+.word .bird{height:.9em;width:auto;margin:0 -.035em 0 .015em;color:var(--accent);overflow:visible}
 .hero{background:linear-gradient(180deg,#FDF1ED,var(--paper))}
-.hero .art{position:absolute;right:max(48px,calc(50% - 480px));bottom:0;height:min(64%,300px);aspect-ratio:64/80;color:var(--soft);pointer-events:none}
+main{position:relative;overflow:clip}
+main .inner{position:relative;z-index:1}
+.bigbird{position:absolute;z-index:0;top:0;left:-23vw;width:140vw;height:auto;overflow:visible;color:var(--soft);opacity:.45;pointer-events:none}
 h1{font-weight:700;font-size:clamp(40px,6.4vw,82px);line-height:1;letter-spacing:-.035em}
 h2{font-weight:700;font-size:clamp(29px,3.8vw,48px);line-height:1.05;letter-spacing:-.028em}
 h1::first-letter,h2::first-letter{text-transform:uppercase}
@@ -21,9 +23,8 @@ h1 em,h2 em{font-style:normal;color:var(--accent-deep)}
 .trio{gap:12px}
 .aud{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .chip{border-radius:999px;background:#fff;border:1px solid #EBCFC8;color:var(--ink)}
-footer .mark{right:max(24px,calc(50% - 500px));bottom:-8px;height:250px;aspect-ratio:64/80;color:var(--soft);opacity:.1}
+footer .mark{display:none}
 footer h2{font-size:clamp(36px,5vw,64px)}
 footer h2 em{color:#FFA9BA}
-.base .logo{color:#FFA9BA;width:19px;height:24px}.base .word{font-size:21px}
-@media (max-width:1000px){.hero .art{height:170px;right:16px}}
-@media (max-width:720px){.hero .art{display:none}footer .mark{height:180px}}
+.base .word{font-size:23px}.base .word .bird{color:#FFA9BA}
+@media (max-width:720px){.bigbird{left:-112vw;width:260vw}}
