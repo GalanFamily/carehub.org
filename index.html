@@ -74,11 +74,11 @@ h2{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-
 
 /* Services */
 .lead{margin-top:16px;max-width:30em;font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(22px,2.7vw,32px);line-height:1.28;letter-spacing:-.01em}
-.note{margin-top:22px;font-size:13.5px;color:var(--quiet)}
+.note{margin-top:22px;font-size:13.5px;color:var(--quiet);max-width:60em}
+.note a{color:var(--quiet)}.note a:hover{color:var(--maple)}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.fn{background:var(--paper-2);border-radius:18px;padding:22px}
-.fn h3{font-size:16.5px;font-weight:600;line-height:1.25;margin-top:14px}
-.fn p{font-size:14px;color:var(--muted);margin-top:8px}
+.fn{background:var(--paper-2);border-radius:18px;padding:22px;min-height:150px;display:flex;flex-direction:column}
+.fn h3{font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.2;margin-top:auto;padding-top:28px}
 
 /* Rows */
 .rows{margin-top:40px;border-top:1px solid rgba(43,24,16,.12)}
@@ -179,12 +179,12 @@ footer h2 em{color:var(--amber-soft)}
     <p class="lead">Community partners can work through the hub's contracts or hold their own. Either way, the hub supports them in meeting programmatic, clinical, and administrative requirements.</p>
 
     <div class="four">
-      <div class="fn"><div class="num">01</div><h3>Contracting and network management</h3><p>Help with health plan contracts, amendments, and readiness assessments, plus onboarding, training, and technical assistance for organizations joining the network.</p></div>
-      <div class="fn"><div class="num">02</div><h3>Payment operations</h3><p>Review claims performance with the health plan and keep reporting, policies, and workflows current.</p></div>
-      <div class="fn"><div class="num">03</div><h3>Data and reporting</h3><p>Prepare the data health plans ask for in audits and program reviews.</p></div>
-      <div class="fn"><div class="num">04</div><h3>Performance and quality</h3><p>Track monthly program performance and documentation, and help prepare audit responses and corrective action plans.</p></div>
+      <div class="fn"><div class="num">01</div><h3>Contracting and network management</h3></div>
+      <div class="fn"><div class="num">02</div><h3>Payment operations</h3></div>
+      <div class="fn"><div class="num">03</div><h3>Data and reporting</h3></div>
+      <div class="fn"><div class="num">04</div><h3>Performance and quality</h3></div>
     </div>
-    <p class="note">Hub services are administrative support. Partners remain responsible for the services they deliver.</p>
+    <p class="note">Hub functions as described in <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit</a>, developed with the California Department of Health Care Services, and in <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs</a>, California Health Care Foundation.</p>
   </div>
 </section>
 
