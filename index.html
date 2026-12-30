@@ -69,11 +69,14 @@ h2.first{margin-top:0}
 .callout p{position:relative;max-width:26em;font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(21px,2.6vw,31px);line-height:1.32;letter-spacing:-.01em;color:var(--ink)}
 .callout b{font-weight:500;color:var(--maple)}
 .cmark{position:absolute;right:-36px;top:-50px;width:240px;height:240px;opacity:.08;transform:rotate(22deg);pointer-events:none}
-.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.voice{border-top:2px solid var(--maple);padding-top:16px}
-.voice p{font-size:15px;color:#44403c;margin-top:8px}
-.voice a{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--quiet)}
-.voice a:hover{color:var(--maple)}
+.refs{list-style:none;margin:36px 0 0;padding:0;max-width:52em;counter-reset:ref}
+.refs li{counter-increment:ref;display:grid;grid-template-columns:2.1rem 1fr;padding:16px 0;border-top:1px solid rgba(43,24,16,.12)}
+.refs li::before{content:counter(ref);font-size:12px;font-weight:600;color:var(--maple);line-height:1.9}
+.refs li > *{grid-column:2}
+.refs p{font-size:15px;line-height:1.55;color:#44403c}
+.refs cite{display:block;margin-top:6px;font-style:normal;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.refs cite a{color:var(--quiet);font-style:italic}
+.refs cite a:hover{color:var(--maple)}
 
 /* Services */
 h2 + .lead{margin-top:26px}
@@ -94,8 +97,6 @@ h2 + .lead{margin-top:26px}
 /* California */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chip{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600;color:#57534e;background:rgba(168,52,26,.05);border:1px solid rgba(168,52,26,.18)}
-.sources{margin-top:44px;padding-top:22px;border-top:1px solid rgba(43,24,16,.12);font-size:13.5px;color:var(--muted)}
-.sources ol{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
 
 /* Contact */
 footer{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:80px 0 36px}
@@ -110,7 +111,6 @@ footer h2 em{color:var(--amber-soft)}
 .legal{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#a8a29e}
 
 @media (max-width:960px){
-  .voices{grid-template-columns:1fr;gap:26px}
   .trio{grid-template-columns:1fr}
 }
 @media (max-width:720px){
@@ -172,23 +172,20 @@ footer h2 em{color:var(--amber-soft)}
       <p>Emerging Medi-Cal Community Care Hubs can serve as a <b>bridge</b> between the health care system and CBOs, providing the administrative infrastructure that CBOs often lack.</p>
     </div>
 
-    <div class="voices">
-      <div class="voice">
-        <div class="eyebrow quiet">U.S. Health and Human Services</div>
-        <p>Community-focused organizations that give a network of community-based organizations a single point of contact with health care payers and providers.</p>
-        <a href="https://aspe.hhs.gov/reports/community-care-hubs" target="_blank" rel="noopener">Community Care Hubs: A Promising Model, 2023</a>
-      </div>
-      <div class="voice">
-        <div class="eyebrow quiet">California Department of Health Care Services</div>
-        <p>Intermediaries between Medi-Cal plans and community providers. DHCS encourages their use where they lower barriers for community organizations.</p>
-        <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit</a>
-      </div>
-      <div class="voice">
-        <div class="eyebrow quiet">California Health Care Foundation</div>
+    <ol class="refs">
+      <li>
+        <p>Hubs serve as “a single point of contact” between health care payers and providers and a network of community-based organizations.</p>
+        <cite>U.S. Department of Health and Human Services, Office of the Assistant Secretary for Planning and Evaluation. <a href="https://aspe.hhs.gov/reports/community-care-hubs" target="_blank" rel="noopener">Community Care Hubs: A Promising Model for Health and Social Care Coordination</a>. November 2023.</cite>
+      </li>
+      <li>
+        <p>Hubs are intermediaries between Medi-Cal managed care plans and the community organizations and providers that address health-related social needs. DHCS encourages their use where they lower barriers for community organizations.</p>
+        <cite>Aurrera Health Group, in partnership with the California Department of Health Care Services and the California Health Care Foundation. <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit: A Resource for MCPs and CalAIM Providers</a>.</cite>
+      </li>
+      <li>
         <p>“[Hubs] have created the opportunity for many Medi-Cal members to … receive new and expanded services through organizations they already trust.”</p>
-        <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs, 2024</a>
-      </div>
-    </div>
+        <cite>Aurrera Health Group for the California Health Care Foundation. <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs</a>. October 2024.</cite>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -217,14 +214,6 @@ footer h2 em{color:var(--amber-soft)}
       <span class="chip">Community Supports</span>
       <span class="chip">Community Health Worker services</span>
       <span class="chip">Doula services</span>
-    </div>
-    <div class="sources">
-      <div class="eyebrow quiet">Sources</div>
-      <ol>
-        <li><a href="https://aspe.hhs.gov/reports/community-care-hubs" target="_blank" rel="noopener">Community Care Hubs: A Promising Model for Health and Social Care Coordination</a>. U.S. Department of Health and Human Services, Office of the Assistant Secretary for Planning and Evaluation, with RAND, November 2023.</li>
-        <li><a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit: A Resource for MCPs and CalAIM Providers</a>. Aurrera Health Group, in partnership with the California Department of Health Care Services and the California Health Care Foundation.</li>
-        <li><a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs</a>. Aurrera Health Group for the California Health Care Foundation, October 2024.</li>
-      </ol>
     </div>
   </div>
 </section>
