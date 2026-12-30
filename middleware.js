@@ -6,7 +6,7 @@
 // point HOLDING at it and add it to OPEN to bring it back.) Every other host (dev.carehub.org, preview
 // deployments, anything unexpected) requires HTTP Basic auth with the password
 // in the DEV_GATE_PASSWORD environment variable, and is refused if it is unset.
-// mingo.carehub.org and trellis.carehub.org are brand studies of the dev page:
+// mingo, trellis and hub .carehub.org are brand studies of the dev page:
 // behind the same password, each showing its own page at "/".
 export const config = { matcher: "/:path*" };
 
@@ -17,6 +17,7 @@ const HOLDING = {
 const BRAND = {
   "mingo.carehub.org": "/mingo.html",
   "trellis.carehub.org": "/trellis.html",
+  "hub.carehub.org": "/carehub.html",
 };
 
 // Public hostnames that forward to maple.carehub.org for now.
