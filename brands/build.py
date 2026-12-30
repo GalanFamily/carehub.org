@@ -102,3 +102,48 @@ trellis = head("Trellis", "trellis-icon.svg",
 trellis = rep(trellis, 'work <em>with trellis.</em>', 'work <em>with Trellis.</em>')
 open(repo + "/trellis.html", "w", encoding="utf-8").write(trellis)
 print("built", len(mingo), len(trellis))
+
+# ---------- carehub ----------
+HUBMARK = ('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4">'
+  '<circle cx="16" cy="16" r="6"/><path d="M16 2.5V10M21.2 19L27.7 22.75M10.8 19L4.3 22.75"/></g>')
+carehub_symbol = '<symbol id="mark" viewBox="0 0 32 32">%s</symbol>' % HUBMARK
+open(repo + "/assets/carehub-icon.svg", "w", encoding="utf-8").write(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#10263B"/><g color="#8FC0F2" transform="translate(3.2 3.6) scale(.8)">%s</g></svg>\n' % HUBMARK)
+def box(x, y, w, h, l1, l2=None):
+    cx = x + w / 2
+    if l2 is None:
+        t = '<text class="lbl" x="%g" y="%g">%s</text>' % (cx, y + h / 2 + 4.5, l1)
+    else:
+        t = '<text class="lbl" x="%g" y="%g">%s</text><text class="lbl" x="%g" y="%g">%s</text>' % (cx, y + h / 2 - 3, l1, cx, y + h / 2 + 13, l2)
+    return '<rect class="box" x="%g" y="%g" width="%g" height="%g" rx="7"/>%s' % (x, y, w, h, t)
+collars = "".join('<rect class="collar" x="%g" y="%g" width="20" height="7" rx="1.5"/>' % (x, y) for x, y in
+  [(190, 60), (190, 118), (190, 215), (56, 295), (190, 295), (324, 295)])
+PIPES = ('<svg class="art" viewBox="0 0 400 366" aria-hidden="true">'
+  '<g class="pipe"><path d="M200 60V126"/><path d="M200 214V302"/><path d="M66 302V272a10 10 0 0 1 10-10H324a10 10 0 0 1 10 10V302"/></g>'
+  + collars +
+  box(72, 6, 256, 54, "Medi-Cal managed care plans") +
+  '<text class="tag" x="218" y="88">contracting · billing</text><text class="tag" x="218" y="104">data · quality</text>'
+  '<circle class="hubring" cx="200" cy="170" r="51"/><circle class="hub" cx="200" cy="170" r="44"/>'
+  '<text class="hublbl" x="200" y="175.5">care<tspan>hub</tspan></text>'
+  + box(4, 302, 124, 58, "Community", "organizations") + box(138, 302, 124, 58, "Local", "agencies") + box(272, 302, 124, 58, "Community", "providers") +
+  '</svg>')
+XLATE = '''<table class="xlate">
+      <thead><tr><th scope="col">Plan speak</th><th scope="col">Plain speak</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="num">01</span>Contracting and network management</th><td>Joining a health plan's network, and staying in good standing.</td></tr>
+        <tr><th scope="row"><span class="num">02</span>Payment operations</th><td>Billing the plan correctly for the services you deliver.</td></tr>
+        <tr><th scope="row"><span class="num">03</span>Data and reporting</th><td>Getting the plan the records it asks for, in the format it expects.</td></tr>
+        <tr><th scope="row"><span class="num">04</span>Performance and quality</th><td>Showing that the work meets the plan's standards.</td></tr>
+      </tbody>
+    </table>
+    '''
+cb = make_body("CareHub", carehub_symbol, PIPES, word='<span class="word">care<b>hub</b></span>')
+cb = rep(cb, 'work <em>with carehub.</em>', 'work <em>with CareHub.</em>')
+cb = rep(cb, '<h1>whole care, for the <br><em>whole community.</em></h1>', '<h1>Managed care, <br><em>translated.</em></h1>')
+a, z = cb.index('<div class="four">'), cb.index('<p class="note">')
+cb = cb[:a] + XLATE + cb[z:]
+carehub = head("CareHub", "carehub-icon.svg",
+  "https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap",
+  open(sys.argv[2] + "/carehub.css", encoding="utf-8").read() + BASE) + cb
+open(repo + "/carehub.html", "w", encoding="utf-8").write(carehub)
+print("built carehub", len(carehub))

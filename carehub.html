@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareHub — A nonprofit Community Care Hub</title>
+<meta name="description" content="CareHub is a nonprofit Community Care Hub. We support community organizations and agencies with the contracting, billing, data, and quality work Medi-Cal managed care plans require." />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/svg+xml" href="/assets/carehub-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* carehub: the trade that connects plans and community organizations. Navy, utility blue, copper pipe. */
+:root{--ink:#10263B;--paper:#F4F6F8;--paper-2:#E9EEF2;--warm:#FFFFFF;--accent:#1D5FA6;--accent-deep:#164A82;--soft:#D5E3F1;--copper:#B4621F;--dot:#B4621F;--line:#D9E0E6;--rule:rgba(16,38,59,.14);--text:#3D4E5E;--quiet:#687785;--foot:#10263B;--bar:rgba(255,255,255,.92);--r-btn:6px;--body:'Archivo',system-ui,-apple-system,sans-serif;--display:'Archivo',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.eyebrow,.pill,.legal{font-family:var(--mono);font-weight:500;letter-spacing:.12em}
+.lockup{gap:9px}
+.lockup .logo{width:27px;height:27px}
+.word{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.02em}
+.word b{font-weight:800}
+.hero{background:#fff;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(29,95,166,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,95,166,.07) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000);mask-image:linear-gradient(100deg,transparent 35%,#000);pointer-events:none}
+.hero .art{position:absolute;right:max(24px,calc(50% - 536px));top:50%;transform:translateY(-50%);width:390px;height:auto;pointer-events:none}
+.art .pipe{fill:none;stroke:var(--copper);stroke-width:8;stroke-linejoin:round}
+.art .collar{fill:#8E4A14}
+.art .box{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.art .lbl{font-family:var(--body);font-weight:600;font-size:13px;fill:var(--ink);text-anchor:middle}
+.art .tag{font-family:var(--mono);font-size:10.5px;fill:var(--quiet);letter-spacing:.04em}
+.art .hub{fill:var(--ink)}
+.art .hubring{fill:none;stroke:var(--accent);stroke-width:2}
+.art .hublbl{font-family:var(--body);font-weight:500;font-size:16px;fill:#fff;text-anchor:middle;letter-spacing:-.02em}
+.art .hublbl tspan{font-weight:800}
+.pill{background:#fff}
+h1{font-weight:800;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.032em}
+h2{font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.022em}
+h1::first-letter,h2::first-letter{text-transform:uppercase}
+h1 em,h2 em{font-style:normal;color:var(--accent)}
+.hero .lede{max-width:26em}
+.callout{background:var(--ink);border-left:4px solid var(--copper);border-radius:0 8px 8px 0;color:#fff}
+.callout > p{color:#fff}
+.qmark{color:#fff;opacity:.08}
+.callout .rule{background:rgba(255,255,255,.5)}
+.callout cite{color:#C9D4DE}.callout cite b{color:#fff}
+.callout cite a:hover{color:#fff}
+.callout > p.key{color:#93A4B4}
+.trio{gap:12px}
+.aud{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:18px 20px}
+.num{font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--copper)}
+.xlate{margin-top:30px;width:100%;max-width:54em;border-collapse:collapse;text-align:left}
+.xlate thead th{padding:0 0 10px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet)}
+.xlate thead th + th{color:var(--accent-deep)}
+.xlate tbody tr{border-top:1px solid var(--rule)}
+.xlate tbody th{width:44%;padding:15px 24px 15px 0;font-size:15.5px;font-weight:700;line-height:1.35;vertical-align:baseline}
+.xlate tbody th .num{display:inline-block;width:2.6em}
+.xlate td{padding:15px 0;font-size:15.5px;line-height:1.45;color:var(--text);vertical-align:baseline}
+.xlate td::before{content:"→";margin-right:12px;color:var(--copper);font-weight:700}
+.chip{border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+footer .mark{right:max(24px,calc(50% - 520px));top:50%;transform:translateY(-58%);width:300px;height:300px;color:#fff;opacity:.05}
+footer h2{font-size:clamp(34px,4.6vw,58px)}
+footer h2 em{color:#8FC0F2}
+.base .logo{color:#8FC0F2;width:22px;height:22px}.base .word{font-size:20px}
+@media (max-width:1040px){.hero .art{display:none}.hero .lede{max-width:33em}.hero::before{-webkit-mask-image:linear-gradient(100deg,transparent 55%,#000);mask-image:linear-gradient(100deg,transparent 55%,#000)}}
+@media (max-width:720px){
+  .xlate thead{display:none}
+  .xlate tbody tr,.xlate tbody th,.xlate td{display:block;width:auto}
+  .xlate tbody th{padding:14px 0 4px}
+  .xlate td{padding:0 0 14px 2.6em;text-indent:-1.75em}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+.inner{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+a{color:var(--accent-deep)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px}
+::selection{background:var(--soft);color:var(--ink)}
+.logo{display:inline-block;flex:none;color:var(--accent)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--r-btn);padding:12px 22px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.btn.solid{background:var(--accent-deep);color:#fff}.btn.solid:hover{background:var(--ink)}
+.btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--soft)}
+.btn.line{border:1.5px solid rgba(255,255,255,.45);color:#fff}.btn.line:hover{border-color:#fff}
+.top{position:sticky;top:0;z-index:10;background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.top .btn{padding:10px 18px}
+.lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.word{line-height:1}
+.top nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+.top nav a{color:var(--ink);text-decoration:none}.top nav a:hover{color:var(--accent-deep)}
+.hero{position:relative;overflow:hidden;padding:84px 0 68px}
+.hero .inner{position:relative}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:var(--r-btn);background:#fff;border:1px solid var(--line);font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--dot)}
+h1{font-family:var(--display);margin-top:26px}
+h2{font-family:var(--display);margin-top:14px}
+h2.first{margin-top:0}
+.lede{margin-top:30px;max-width:33em;font-size:clamp(19px,1.9vw,23px);line-height:1.55;color:var(--text)}
+.hero .actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+section{padding:56px 0}
+section.tint{background:var(--paper-2)}
+section.warm{background:var(--warm)}
+.intro{margin-top:18px;max-width:42em;font-size:17px;color:var(--text)}
+.lead{margin-top:16px;max-width:36em;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--text)}
+h2 + .lead{margin-top:26px}
+.lead.bridge b{font-weight:700;color:var(--accent-deep)}
+.callout{position:relative;overflow:hidden;margin:32px 0 0;padding:clamp(26px,4vw,48px)}
+.callout > p{position:relative;max-width:40em;font-size:clamp(17px,1.6vw,19.5px);line-height:1.6}
+.qmark{position:absolute;left:18px;top:-18px;font-family:Georgia,serif;font-weight:700;font-size:150px;line-height:1;pointer-events:none}
+.callout .src{position:relative;display:flex;align-items:baseline;gap:12px;margin-top:22px}
+.callout .rule{width:28px;height:1px;flex:none;transform:translateY(-4px)}
+.callout cite{font-style:normal;font-size:14px;line-height:1.45}
+.callout cite b{font-weight:700}
+.callout cite a{color:inherit;font-style:italic}
+.callout > p.key{margin-top:14px;font-size:12.5px;line-height:1.5}
+.refs{list-style:none;margin:36px 0 0;padding:0;max-width:52em;counter-reset:ref}
+.refs li{counter-increment:ref;display:grid;grid-template-columns:2.1rem 1fr;padding:16px 0;border-top:1px solid var(--rule)}
+.refs li::before{content:counter(ref);font-size:12px;font-weight:700;color:var(--accent-deep);line-height:1.9}
+.refs li > *{grid-column:2}
+.refs p{font-size:15px;line-height:1.55;color:var(--text)}
+.refs cite{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:1.5;color:var(--quiet)}
+.refs cite b{font-weight:700;color:var(--ink)}
+.refs cite a{color:var(--quiet);font-style:italic}
+.refs cite a:hover{color:var(--accent-deep)}
+.note{margin-top:22px;font-size:13.5px;color:var(--quiet);max-width:60em}
+.note a{color:var(--quiet)}.note a:hover{color:var(--accent-deep)}
+.four{display:grid;grid-template-columns:repeat(2,1fr);margin-top:32px;max-width:46em}
+.fn h3{font-size:15.5px;font-weight:600;line-height:1.3}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px}
+.aud .eyebrow{font-size:10px}
+.aud p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{padding:9px 16px;font-size:13px;font-weight:600}
+footer{position:relative;overflow:hidden;background:var(--foot);color:#fff;padding:60px 0 32px}
+footer .inner{position:relative}
+footer .mark{position:absolute;pointer-events:none}
+footer h2{margin:0 0 30px}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.contact .btn{padding:12px 22px;font-size:15px}
+.fax{font-size:15px;color:rgba(255,255,255,.8)}
+.base{margin-top:64px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.base .lockup{color:#fff}
+.legal{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+@media (max-width:960px){.trio{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .top nav{display:none}
+  .hero{padding:52px 0 44px}
+  section{padding:44px 0}
+  .four{grid-template-columns:1fr}
+  footer{padding:48px 0 28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mark" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"><circle cx="16" cy="16" r="6"/><path d="M16 2.5V10M21.2 19L27.7 22.75M10.8 19L4.3 22.75"/></g></symbol></defs></svg>
+
+<header class="top">
+  <div class="inner">
+    <a class="lockup" href="#top" aria-label="CareHub home"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span class="word">care<b>hub</b></span></a>
+    <nav aria-label="Sections">
+      <a href="#means">Why it matters</a>
+      <a href="#hub">Why a hub</a>
+      <a href="#services">Services</a>
+      <a href="#california">In California</a>
+    </nav>
+    <a class="btn solid" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <svg class="art" viewBox="0 0 400 366" aria-hidden="true"><g class="pipe"><path d="M200 60V126"/><path d="M200 214V302"/><path d="M66 302V272a10 10 0 0 1 10-10H324a10 10 0 0 1 10 10V302"/></g><rect class="collar" x="190" y="60" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="118" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="215" width="20" height="7" rx="1.5"/><rect class="collar" x="56" y="295" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="295" width="20" height="7" rx="1.5"/><rect class="collar" x="324" y="295" width="20" height="7" rx="1.5"/><rect class="box" x="72" y="6" width="256" height="54" rx="7"/><text class="lbl" x="200" y="37.5">Medi-Cal managed care plans</text><text class="tag" x="218" y="88">contracting · billing</text><text class="tag" x="218" y="104">data · quality</text><circle class="hubring" cx="200" cy="170" r="51"/><circle class="hub" cx="200" cy="170" r="44"/><text class="hublbl" x="200" y="175.5">care<tspan>hub</tspan></text><rect class="box" x="4" y="302" width="124" height="58" rx="7"/><text class="lbl" x="66" y="328">Community</text><text class="lbl" x="66" y="344">organizations</text><rect class="box" x="138" y="302" width="124" height="58" rx="7"/><text class="lbl" x="200" y="328">Local</text><text class="lbl" x="200" y="344">agencies</text><rect class="box" x="272" y="302" width="124" height="58" rx="7"/><text class="lbl" x="334" y="328">Community</text><text class="lbl" x="334" y="344">providers</text></svg>
+  <div class="inner">
+    <div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>
+    <h1>Managed care, <br><em>translated.</em></h1>
+    <p class="lede">We support community organizations and agencies with the contracting, billing, data, and quality work Medi-Cal managed care plans require.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:partners@carehub.org">Contact us</a>
+      <a class="btn ghost" href="#hub">Why a Community Care Hub?</a>
+    </div>
+  </div>
+</div>
+
+<section id="means" class="warm">
+  <div class="inner">
+    <h2 class="first">why it <em>matters.</em></h2>
+    <p class="lead">Meeting people “where they are” is best done by organizations already embedded where they live and work. Those same organizations face the highest barriers to taking part in Medi-Cal. A Community Care Hub lowers them.</p>
+    <div class="trio">
+      <div class="aud"><div class="eyebrow">For residents</div><p>Continuity with the providers they know, and new services through organizations they already trust.</p></div>
+      <div class="aud"><div class="eyebrow">For community partners</div><p>Lower administrative barriers and risk, with support through the move from grant funding into Medi-Cal.</p></div>
+      <div class="aud"><div class="eyebrow">For health plans and public partners</div><p>Whole person care, through a provider network that meets the needs of culturally, linguistically, and geographically diverse communities.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hub">
+  <div class="inner">
+    <h2 class="first">why a community <em>care hub?</em></h2>
+    <p class="lead bridge">Emerging Medi-Cal Community Care Hubs can serve as a <b>bridge</b> between the health care system and community-based organizations.</p>
+    <blockquote class="callout" cite="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf">
+      <span class="qmark" aria-hidden="true">“</span>
+      <p>“Partnering with Hubs can create operational efficiencies for MCPs and Providers, expand Networks by enabling community-based, diverse Providers to participate in Medi-Cal, and support coordinated delivery of Medi-Cal benefits.”</p>
+      <div class="src"><span class="rule" aria-hidden="true"></span><cite>Source: <b>California Department of Health Care Services</b>, <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit: A Resource for MCPs and CalAIM Providers</a></cite></div>
+      <p class="key">MCPs: managed care plans.</p>
+    </blockquote>
+
+    <ol class="refs">
+      <li>
+        <p>Hubs serve as “a single point of contact” between health care payers and providers and a network of community-based organizations.</p>
+        <cite><b>U.S. Department of Health and Human Services</b>, Office of the Assistant Secretary for Planning and Evaluation. <a href="https://aspe.hhs.gov/reports/community-care-hubs" target="_blank" rel="noopener">Community Care Hubs: A Promising Model for Health and Social Care Coordination</a>. November 2023.</cite>
+      </li>
+      <li>
+        <p>Hubs are intermediaries between Medi-Cal managed care plans and the community organizations and providers that address health-related social needs.</p>
+        <cite><b>California Department of Health Care Services</b>. <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit: A Resource for MCPs and CalAIM Providers</a>.</cite>
+      </li>
+      <li>
+        <p>“[Hubs] have created the opportunity for many Medi-Cal members to … receive new and expanded services through organizations they already trust.”</p>
+        <cite><b>California Health Care Foundation</b>. <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs</a>. October 2024.</cite>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="services" class="warm">
+  <div class="inner">
+    <div class="eyebrow">Services</div>
+    <p class="lead">Community partners can work through the hub's contracts or hold their own. Either way, the hub supports them in meeting programmatic, clinical, and administrative requirements.</p>
+
+    <table class="xlate">
+      <thead><tr><th scope="col">Plan speak</th><th scope="col">Plain speak</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="num">01</span>Contracting and network management</th><td>Joining a health plan's network, and staying in good standing.</td></tr>
+        <tr><th scope="row"><span class="num">02</span>Payment operations</th><td>Billing the plan correctly for the services you deliver.</td></tr>
+        <tr><th scope="row"><span class="num">03</span>Data and reporting</th><td>Getting the plan the records it asks for, in the format it expects.</td></tr>
+        <tr><th scope="row"><span class="num">04</span>Performance and quality</th><td>Showing that the work meets the plan's standards.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Hub functions as described in <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit</a>, developed with the California Department of Health Care Services, and in <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs</a>, California Health Care Foundation.</p>
+  </div>
+</section>
+
+<section id="california" class="tint">
+  <div class="inner">
+    <div class="eyebrow">In California</div>
+    <h2>built on programs <em>already in place.</em></h2>
+    <p class="intro">A key goal of CalAIM is a more person-centered and equitable health system. Nonprofit hubs in California often form to support a specific population through one of the Medi-Cal benefits below.</p>
+    <div class="chips">
+      <span class="chip">Enhanced Care Management</span>
+      <span class="chip">Community Supports</span>
+      <span class="chip">Community Health Worker services</span>
+      <span class="chip">Doula services</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="inner">
+    <h2>work <em>with CareHub.</em></h2>
+    <div class="contact">
+      <a class="btn light" href="mailto:partners@carehub.org">partners@carehub.org</a>
+      <a class="btn line" href="tel:+16506145651">(650) 614-5651</a>
+      <span class="fax">Fax (650) 689-4568</span>
+    </div>
+    <div class="base">
+      <span class="lockup"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span class="word">care<b>hub</b></span></span>
+      <span class="legal">CareHub · © 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

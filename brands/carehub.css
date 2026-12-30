@@ -1,0 +1,55 @@
+/* carehub: the trade that connects plans and community organizations. Navy, utility blue, copper pipe. */
+:root{--ink:#10263B;--paper:#F4F6F8;--paper-2:#E9EEF2;--warm:#FFFFFF;--accent:#1D5FA6;--accent-deep:#164A82;--soft:#D5E3F1;--copper:#B4621F;--dot:#B4621F;--line:#D9E0E6;--rule:rgba(16,38,59,.14);--text:#3D4E5E;--quiet:#687785;--foot:#10263B;--bar:rgba(255,255,255,.92);--r-btn:6px;--body:'Archivo',system-ui,-apple-system,sans-serif;--display:'Archivo',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+.eyebrow,.pill,.legal{font-family:var(--mono);font-weight:500;letter-spacing:.12em}
+.lockup{gap:9px}
+.lockup .logo{width:27px;height:27px}
+.word{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.02em}
+.word b{font-weight:800}
+.hero{background:#fff;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(29,95,166,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,95,166,.07) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000);mask-image:linear-gradient(100deg,transparent 35%,#000);pointer-events:none}
+.hero .art{position:absolute;right:max(24px,calc(50% - 536px));top:50%;transform:translateY(-50%);width:390px;height:auto;pointer-events:none}
+.art .pipe{fill:none;stroke:var(--copper);stroke-width:8;stroke-linejoin:round}
+.art .collar{fill:#8E4A14}
+.art .box{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.art .lbl{font-family:var(--body);font-weight:600;font-size:13px;fill:var(--ink);text-anchor:middle}
+.art .tag{font-family:var(--mono);font-size:10.5px;fill:var(--quiet);letter-spacing:.04em}
+.art .hub{fill:var(--ink)}
+.art .hubring{fill:none;stroke:var(--accent);stroke-width:2}
+.art .hublbl{font-family:var(--body);font-weight:500;font-size:16px;fill:#fff;text-anchor:middle;letter-spacing:-.02em}
+.art .hublbl tspan{font-weight:800}
+.pill{background:#fff}
+h1{font-weight:800;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.032em}
+h2{font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.022em}
+h1::first-letter,h2::first-letter{text-transform:uppercase}
+h1 em,h2 em{font-style:normal;color:var(--accent)}
+.hero .lede{max-width:26em}
+.callout{background:var(--ink);border-left:4px solid var(--copper);border-radius:0 8px 8px 0;color:#fff}
+.callout > p{color:#fff}
+.qmark{color:#fff;opacity:.08}
+.callout .rule{background:rgba(255,255,255,.5)}
+.callout cite{color:#C9D4DE}.callout cite b{color:#fff}
+.callout cite a:hover{color:#fff}
+.callout > p.key{color:#93A4B4}
+.trio{gap:12px}
+.aud{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:18px 20px}
+.num{font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--copper)}
+.xlate{margin-top:30px;width:100%;max-width:54em;border-collapse:collapse;text-align:left}
+.xlate thead th{padding:0 0 10px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet)}
+.xlate thead th + th{color:var(--accent-deep)}
+.xlate tbody tr{border-top:1px solid var(--rule)}
+.xlate tbody th{width:44%;padding:15px 24px 15px 0;font-size:15.5px;font-weight:700;line-height:1.35;vertical-align:baseline}
+.xlate tbody th .num{display:inline-block;width:2.6em}
+.xlate td{padding:15px 0;font-size:15.5px;line-height:1.45;color:var(--text);vertical-align:baseline}
+.xlate td::before{content:"→";margin-right:12px;color:var(--copper);font-weight:700}
+.chip{border-radius:6px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+footer .mark{right:max(24px,calc(50% - 520px));top:50%;transform:translateY(-58%);width:300px;height:300px;color:#fff;opacity:.05}
+footer h2{font-size:clamp(34px,4.6vw,58px)}
+footer h2 em{color:#8FC0F2}
+.base .logo{color:#8FC0F2;width:22px;height:22px}.base .word{font-size:20px}
+@media (max-width:1040px){.hero .art{display:none}.hero .lede{max-width:33em}.hero::before{-webkit-mask-image:linear-gradient(100deg,transparent 55%,#000);mask-image:linear-gradient(100deg,transparent 55%,#000)}}
+@media (max-width:720px){
+  .xlate thead{display:none}
+  .xlate tbody tr,.xlate tbody th,.xlate td{display:block;width:auto}
+  .xlate tbody th{padding:14px 0 4px}
+  .xlate td{padding:0 0 14px 2.6em;text-indent:-1.75em}
+}
