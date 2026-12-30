@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Maple — A nonprofit Community Care Hub</title>
-<meta name="description" content="Maple is a nonprofit Community Care Hub. We deliver whole person care and help trusted local organizations get paid for the care they already provide." />
+<meta name="description" content="Maple is a nonprofit Community Care Hub. We care for people directly and help community partners get paid for the care they provide." />
 <meta name="robots" content="noindex" />
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/assets/favicon.png?v=4">
@@ -79,10 +79,10 @@ h2{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-
 
 /* Model diagram */
 .model{display:grid;grid-template-columns:1fr 168px 1.15fr 168px 1fr;align-items:stretch;margin-top:48px}
-.node{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;min-height:210px;display:flex;flex-direction:column}
+.node{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:center}
 .node h3{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;text-transform:lowercase;font-size:22px;line-height:1.1;margin-top:10px}
 .node ul{list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--muted);display:grid;gap:5px}
-.node.center{background:linear-gradient(165deg,#BC4A22 0%,var(--maple) 100%);border:0;color:#fff;min-height:250px;box-shadow:0 24px 48px -28px rgba(107,31,14,.55)}
+.node.center{background:linear-gradient(165deg,#BC4A22 0%,var(--maple) 100%);border:0;color:#fff;min-height:190px;box-shadow:0 24px 48px -28px rgba(107,31,14,.55)}
 .node.center .eyebrow{color:var(--cream)}
 .node.center ul{color:#FBEDE4}
 .node.center .lockup{color:#fff;margin-top:10px}.node.center .leaf{background:var(--cream);width:26px;height:26px}.node.center .word{font-size:22px}
@@ -97,9 +97,8 @@ h2{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-
 .down{display:flex;justify-content:center;margin:14px 0;color:var(--maple-deep)}
 .down span{width:2px;height:34px;background:currentColor;position:relative;border-radius:2px}
 .down span::after{content:"";position:absolute;left:-4px;bottom:-2px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid currentColor}
-.people{background:var(--ink);color:#fff;border-radius:22px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 28px}
+.people{background:var(--ink);color:#fff;border-radius:22px;padding:22px 28px;text-align:center}
 .people h3{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;text-transform:lowercase;font-size:24px;line-height:1.1}
-.people p{font-size:15px;color:#e7e5e4}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
 .fn{background:var(--paper-2);border-radius:18px;padding:22px}
 .fn h3{font-size:16px;font-weight:600;line-height:1.25;margin-top:14px}
@@ -172,7 +171,7 @@ footer h2 em{color:var(--amber-soft)}
   <div class="inner">
     <div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>
     <h1>whole care, for the <br><em>whole community.</em></h1>
-    <p class="lede">Maple is a nonprofit Community Care Hub. We care for people directly, with a physician and community health workers, and we help the local organizations they already trust get paid for the care they provide.</p>
+    <p class="lede">Maple is a nonprofit Community Care Hub. We care for people directly, and we help community partners get paid for the care they provide.</p>
     <div class="actions">
       <a class="btn solid" href="#model">See the model</a>
       <a class="btn ghost" href="#hub">What is a Community Care Hub?</a>
@@ -188,12 +187,12 @@ footer h2 em{color:var(--amber-soft)}
       <div class="card">
         <div class="num">01</div>
         <h3>Whole person care</h3>
-        <p>A physician and community health workers coordinate medical, behavioral, and social care for people in the neighborhood: appointments and medications, and also food, housing, rides, and follow-through.</p>
+        <p>A physician and community health workers coordinate medical, behavioral, and social care for people in the neighborhood.</p>
       </div>
       <div class="card cream">
         <div class="num">02</div>
         <h3>A hub for community partners</h3>
-        <p>For congregations, nonprofits, and other local organizations, we carry the contracting, billing, data, and quality work that health plans require, so they can stay focused on people.</p>
+        <p>We carry the contracting, billing, data, and quality work health plans require, so partners can stay focused on people.</p>
       </div>
     </div>
   </div>
@@ -203,22 +202,22 @@ footer h2 em{color:var(--amber-soft)}
   <div class="inner">
     <div class="eyebrow">Definition</div>
     <h2>what is a community <em>care hub?</em></h2>
-    <p class="def">A community care hub is the <b>connective tissue</b> between health plans and the trusted local organizations already caring for people. The hub carries the contracts, billing, data, and quality work, so health care dollars reach the people doing the work.</p>
+    <p class="def">A community care hub is the <b>bridge</b> between health plans and the community partners already caring for people. It carries the contracts, billing, data, and quality work, so health care dollars reach the people doing the work.</p>
 
     <div class="voices">
       <div class="voice">
         <div class="eyebrow quiet">U.S. Health and Human Services</div>
-        <p>Describes hubs as community-focused organizations that support a network of community-based organizations, and that act as a single point of contact between that network and health care payers and providers.</p>
+        <p>A single point of contact between a network of community-based organizations and health care payers and providers.</p>
         <a href="https://aspe.hhs.gov/reports/community-care-hubs" target="_blank" rel="noopener">Community Care Hubs: A Promising Model, 2023</a>
       </div>
       <div class="voice">
         <div class="eyebrow quiet">California Department of Health Care Services</div>
-        <p>Describes hubs as intermediaries between Medi-Cal managed care plans and community providers, and encourages their use where they lower the barriers for community organizations to take part in Medi-Cal.</p>
+        <p>Intermediaries between Medi-Cal managed care plans and community providers, encouraged where they lower barriers to taking part in Medi-Cal.</p>
         <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit</a>
       </div>
       <div class="voice">
         <div class="eyebrow quiet">California Health Care Foundation</div>
-        <p>Found that by centralizing administrative work, hubs give small organizations the economies of scale they cannot reach alone, opening Medi-Cal to providers that are new to health plan contracting.</p>
+        <p>By centralizing administrative work, hubs give small organizations economies of scale they cannot reach alone.</p>
         <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs, 2024</a>
       </div>
     </div>
@@ -229,19 +228,14 @@ footer h2 em{color:var(--amber-soft)}
   <div class="inner">
     <div class="eyebrow">The model</div>
     <h2>one contract, <em>many trusted doors.</em></h2>
-    <p class="intro">A health plan contracts once, with the hub. The hub supports a network of local organizations and answers for quality. People get help from places they already know.</p>
+    <p class="intro">A health plan contracts once, with the hub. The hub supports a network of community partners and answers for quality.</p>
 
     <div class="model" role="group" aria-labelledby="model-desc">
-      <p id="model-desc" class="sr">Diagram: health plans and public payers contract with and pay Maple, the hub. Maple pays, trains and supports community partners, who send claims and data back. Maple reports outcomes to the health plans. Both Maple and its partners serve people and families.</p>
+      <p id="model-desc" class="sr">Diagram: health plans and public payers contract with and pay Maple, the hub. Maple pays, trains and supports community partners, who send claims and data back. Maple reports outcomes to the health plans. Maple and its partners serve people and families.</p>
 
       <div class="node">
         <div class="eyebrow quiet">Who pays</div>
         <h3>Health plans and public payers</h3>
-        <ul>
-          <li>Medi-Cal managed care plans</li>
-          <li>Medicare</li>
-          <li>Public and philanthropic partners</li>
-        </ul>
       </div>
 
       <div class="flow" aria-hidden="true">
@@ -253,11 +247,8 @@ footer h2 em{color:var(--amber-soft)}
         <div class="eyebrow">The hub</div>
         <span class="lockup"><span class="leaf" aria-hidden="true"></span><span class="word">maple<sup>™</sup></span></span>
         <ul>
-          <li>Contracting and network</li>
-          <li>Billing and payment</li>
-          <li>Data and reporting</li>
-          <li>Quality and training</li>
-          <li>Direct care: physician and community health workers</li>
+          <li>Contracting, billing, data, quality</li>
+          <li>Direct care</li>
         </ul>
       </div>
 
@@ -269,12 +260,6 @@ footer h2 em{color:var(--amber-soft)}
       <div class="node">
         <div class="eyebrow quiet">Who delivers</div>
         <h3>Community partners</h3>
-        <ul>
-          <li>Congregations and service groups</li>
-          <li>Housing, shelter, and food programs</li>
-          <li>Family, youth, and school programs</li>
-          <li>Clinics and care teams</li>
-        </ul>
       </div>
     </div>
 
@@ -282,14 +267,13 @@ footer h2 em{color:var(--amber-soft)}
 
     <div class="people">
       <h3>People and families</h3>
-      <p>Medical care, food, housing, rides, and someone who follows through.</p>
     </div>
 
     <div class="four">
-      <div class="fn"><div class="num">01</div><h3>Contracting and network</h3><p>One contract with a health plan covers a network of local organizations. The hub brings partners on and manages the network.</p></div>
-      <div class="fn"><div class="num">02</div><h3>Billing and payment</h3><p>The hub submits compliant claims and passes payment through to the organizations that did the work.</p></div>
-      <div class="fn"><div class="num">03</div><h3>Data and reporting</h3><p>Referrals, privacy, and the reporting health plans require, handled in one place.</p></div>
-      <div class="fn"><div class="num">04</div><h3>Quality and training</h3><p>Shared standards, training, and clinical support, so services are delivered well.</p></div>
+      <div class="fn"><div class="num">01</div><h3>Contracting and network</h3><p>One health plan contract covers the whole network.</p></div>
+      <div class="fn"><div class="num">02</div><h3>Billing and payment</h3><p>Clean claims in, payment through to the partners who did the work.</p></div>
+      <div class="fn"><div class="num">03</div><h3>Data and reporting</h3><p>Referrals, privacy, and plan reporting in one place.</p></div>
+      <div class="fn"><div class="num">04</div><h3>Quality and training</h3><p>Shared standards, training, and clinical support.</p></div>
     </div>
   </div>
 </section>
@@ -299,9 +283,9 @@ footer h2 em{color:var(--amber-soft)}
     <div class="eyebrow">Why it matters</div>
     <h2>what the model <em>makes possible.</em></h2>
     <div class="rows">
-      <div class="row"><h3>For residents</h3><p>Help comes from people and places they already trust, and it is connected to their medical care.</p></div>
-      <div class="row"><h3>For community organizations</h3><p>A way to be paid by health plans for services now carried by grants and volunteers, without building a billing department.</p></div>
-      <div class="row"><h3>For health plans and public partners</h3><p>One accountable point of contact for a network of local providers, with shared standards and reporting.</p></div>
+      <div class="row"><h3>For residents</h3><p>Help from people they already trust, connected to their medical care.</p></div>
+      <div class="row"><h3>For community partners</h3><p>Payment from health plans for work now carried by grants and volunteers.</p></div>
+      <div class="row"><h3>For health plans and public partners</h3><p>One accountable point of contact for a network of local providers.</p></div>
     </div>
   </div>
 </section>
@@ -310,7 +294,7 @@ footer h2 em{color:var(--amber-soft)}
   <div class="inner">
     <div class="eyebrow">In California</div>
     <h2>built on programs <em>already in place.</em></h2>
-    <p class="intro">In Medi-Cal, hubs have grown alongside CalAIM. They support the benefits below, and California encourages health plans to work with hubs where that lowers barriers for community organizations.</p>
+    <p class="intro">In Medi-Cal, hubs have grown alongside CalAIM and support the benefits below.</p>
     <div class="chips">
       <span class="chip">Enhanced Care Management</span>
       <span class="chip">Community Supports</span>
