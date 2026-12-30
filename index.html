@@ -65,9 +65,11 @@ h2.first{margin-top:0}
 .num{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:22px;color:var(--maple);line-height:1}
 
 /* Definition */
-.def{margin-top:26px;max-width:36em;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:#44403c}
-.def b{font-weight:600;color:var(--maple)}
-.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.callout{position:relative;overflow:hidden;margin-top:32px;background:var(--paper-2);border-left:3px solid var(--maple);border-radius:0 20px 20px 0;padding:clamp(28px,4.4vw,56px)}
+.callout p{position:relative;max-width:26em;font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:clamp(21px,2.6vw,31px);line-height:1.32;letter-spacing:-.01em;color:var(--ink)}
+.callout b{font-weight:500;color:var(--maple)}
+.cmark{position:absolute;right:-36px;top:-50px;width:240px;height:240px;opacity:.08;transform:rotate(22deg);pointer-events:none}
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .voice{border-top:2px solid var(--maple);padding-top:16px}
 .voice p{font-size:15px;color:#44403c;margin-top:8px}
 .voice a{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--quiet)}
@@ -165,7 +167,10 @@ footer h2 em{color:var(--amber-soft)}
 <section id="hub">
   <div class="inner">
     <h2 class="first">what is a community <em>care hub?</em></h2>
-    <p class="def">A community care hub is the <b>bridge</b> between health plans and the community partners already caring for people, so health care dollars reach the people doing the work.</p>
+    <div class="callout">
+      <span class="leaf cmark" aria-hidden="true"></span>
+      <p>A community care hub is the <b>bridge</b> between health plans and the community partners already caring for people, so health care dollars reach the people doing the work.</p>
+    </div>
 
     <div class="voices">
       <div class="voice">
