@@ -18,10 +18,13 @@
 .lockup .logo{width:27px;height:27px}
 .word{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.02em}
 .word b{font-weight:800}
-.endorse{display:inline-flex;align-items:center;gap:6px;height:26px;margin-left:6px;padding-left:15px;border-left:1px solid #C3CDD6}
-.endorse small{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);margin-right:2px}
-.endorse .leaf{display:inline-block;flex:none;width:17px;height:21px;background:#A8341A;-webkit-mask:url('/assets/maple-icon.png') center/contain no-repeat;mask:url('/assets/maple-icon.png') center/contain no-repeat}
-.endorse b{font-family:Inter,Arial,Helvetica,sans-serif;font-weight:700;font-size:18px;line-height:1;letter-spacing:-.01em;color:#2B1810}
+.endorse{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;margin-left:8px;padding:1px 0 1px 17px;border-left:1px solid #C3CDD6}
+.endorse small{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;line-height:1;color:var(--quiet)}
+.endorse .m{display:inline-flex;align-items:center;gap:6px}
+.endorse .leaf{display:inline-block;flex:none;width:19px;height:23px;background:#A8341A;-webkit-mask:url('/assets/maple-icon.png') center/contain no-repeat;mask:url('/assets/maple-icon.png') center/contain no-repeat}
+.endorse b{font-family:Inter,Arial,Helvetica,sans-serif;font-weight:700;font-size:23px;line-height:1;letter-spacing:-.015em;color:#2B1810}
+.pill .byp{white-space:nowrap}.pill .sep{color:var(--copper);margin-right:9px}
+.art .hubby{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;fill:#F4C99F;text-anchor:middle}
 .hero{background:#fff;border-bottom:1px solid var(--line)}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(29,95,166,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,95,166,.07) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000);mask-image:linear-gradient(100deg,transparent 35%,#000);pointer-events:none}
 .hero .art{position:absolute;right:max(24px,calc(50% - 536px));top:50%;transform:translateY(-50%);width:390px;height:auto;pointer-events:none}
@@ -62,10 +65,11 @@ h1 em,h2 em{font-style:normal;color:var(--accent)}
 footer .mark{right:max(24px,calc(50% - 520px));top:50%;transform:translateY(-58%);width:300px;height:300px;color:#fff;opacity:.05}
 footer h2{font-size:clamp(34px,4.6vw,58px)}
 footer h2 em{color:#8FC0F2}
-.base .logo{color:#8FC0F2;width:22px;height:22px}.base .word{font-size:20px}.base .endorse{border-left-color:rgba(255,255,255,.25)}.base .endorse small{color:rgba(255,255,255,.6)}.base .endorse .leaf{background:#F8E9D0;width:15px;height:18px}.base .endorse b{color:#fff;font-size:16px}
+.base .logo{color:#8FC0F2;width:22px;height:22px}.base .word{font-size:20px}.base .endorse{border-left-color:rgba(255,255,255,.25)}.base .endorse small{color:rgba(255,255,255,.6)}.base .endorse .leaf{background:#F8E9D0;width:16px;height:20px}.base .endorse b{color:#fff;font-size:20px}
 @media (max-width:1040px){.hero .art{display:none}.hero .lede{max-width:33em}.hero::before{-webkit-mask-image:linear-gradient(100deg,transparent 55%,#000);mask-image:linear-gradient(100deg,transparent 55%,#000)}}
 @media (max-width:720px){
-  .top .word{font-size:21px}.top .lockup .logo{width:24px;height:24px}.top .endorse{margin-left:2px;padding-left:10px;gap:5px}.top .endorse b{font-size:16px}.top .endorse .leaf{width:14px;height:18px}
+  .pill .byp{display:none}
+  .top .word{font-size:21px}.top .lockup .logo{width:24px;height:24px}.top .endorse{margin-left:3px;padding-left:11px;gap:3px}.top .endorse b{font-size:20px}.top .endorse .leaf{width:16px;height:20px}.top .endorse .m{gap:5px}
   .xlate thead{display:none}
   .xlate tbody tr,.xlate tbody th,.xlate td{display:block;width:auto}
   .xlate tbody th{padding:14px 0 4px}
@@ -162,7 +166,7 @@ footer h2{margin:0 0 30px}
 
 <header class="top">
   <div class="inner">
-    <a class="lockup" href="#top" aria-label="CareHub by Maple home"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span class="word">care<b>hub</b></span><span class="endorse"><small>by</small><i class="leaf" aria-hidden="true"></i><b>maple</b></span></a>
+    <a class="lockup" href="#top" aria-label="CareHub by Maple home"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span class="word">care<b>hub</b></span><span class="endorse"><small>by</small><span class="m"><i class="leaf" aria-hidden="true"></i><b>maple</b></span></span></a>
     <nav aria-label="Sections">
       <a href="#means">Why it matters</a>
       <a href="#hub">Why a hub</a>
@@ -176,9 +180,9 @@ footer h2{margin:0 0 30px}
 <main id="top">
 
 <div class="hero">
-  <svg class="art" viewBox="0 0 400 366" aria-hidden="true"><g class="pipe"><path d="M200 60V126"/><path d="M200 214V302"/><path d="M66 302V272a10 10 0 0 1 10-10H324a10 10 0 0 1 10 10V302"/></g><rect class="collar" x="190" y="60" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="118" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="215" width="20" height="7" rx="1.5"/><rect class="collar" x="56" y="295" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="295" width="20" height="7" rx="1.5"/><rect class="collar" x="324" y="295" width="20" height="7" rx="1.5"/><rect class="box" x="72" y="6" width="256" height="54" rx="7"/><text class="lbl" x="200" y="37.5">Medi-Cal managed care plans</text><text class="tag" x="218" y="88">contracting · billing</text><text class="tag" x="218" y="104">data · quality</text><circle class="hubring" cx="200" cy="170" r="51"/><circle class="hub" cx="200" cy="170" r="44"/><text class="hublbl" x="200" y="175.5">care<tspan>hub</tspan></text><rect class="box" x="4" y="302" width="124" height="58" rx="7"/><text class="lbl" x="66" y="328">Community</text><text class="lbl" x="66" y="344">organizations</text><rect class="box" x="138" y="302" width="124" height="58" rx="7"/><text class="lbl" x="200" y="328">Local</text><text class="lbl" x="200" y="344">agencies</text><rect class="box" x="272" y="302" width="124" height="58" rx="7"/><text class="lbl" x="334" y="328">Community</text><text class="lbl" x="334" y="344">providers</text></svg>
+  <svg class="art" viewBox="0 0 400 366" aria-hidden="true"><g class="pipe"><path d="M200 60V126"/><path d="M200 214V302"/><path d="M66 302V272a10 10 0 0 1 10-10H324a10 10 0 0 1 10 10V302"/></g><rect class="collar" x="190" y="60" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="118" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="215" width="20" height="7" rx="1.5"/><rect class="collar" x="56" y="295" width="20" height="7" rx="1.5"/><rect class="collar" x="190" y="295" width="20" height="7" rx="1.5"/><rect class="collar" x="324" y="295" width="20" height="7" rx="1.5"/><rect class="box" x="72" y="6" width="256" height="54" rx="7"/><text class="lbl" x="200" y="37.5">Medi-Cal managed care plans</text><text class="tag" x="218" y="88">contracting · billing</text><text class="tag" x="218" y="104">data · quality</text><circle class="hubring" cx="200" cy="170" r="51"/><circle class="hub" cx="200" cy="170" r="44"/><text class="hublbl" x="200" y="171">care<tspan>hub</tspan></text><text class="hubby" x="200" y="187">by maple</text><rect class="box" x="4" y="302" width="124" height="58" rx="7"/><text class="lbl" x="66" y="328">Community</text><text class="lbl" x="66" y="344">organizations</text><rect class="box" x="138" y="302" width="124" height="58" rx="7"/><text class="lbl" x="200" y="328">Local</text><text class="lbl" x="200" y="344">agencies</text><rect class="box" x="272" y="302" width="124" height="58" rx="7"/><text class="lbl" x="334" y="328">Community</text><text class="lbl" x="334" y="344">providers</text></svg>
   <div class="inner">
-    <div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>
+    <div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub<span class="byp"><span class="sep" aria-hidden="true">·</span>by Maple</span></div>
     <h1>Managed care, <br><em>translated.</em></h1>
     <p class="lede">We support community organizations and agencies with the contracting, billing, data, and quality work Medi-Cal managed care plans require.</p>
     <div class="actions">
@@ -272,7 +276,7 @@ footer h2{margin:0 0 30px}
       <span class="fax">Fax (650) 689-4568</span>
     </div>
     <div class="base">
-      <span class="lockup"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span class="word">care<b>hub</b></span><span class="endorse"><small>by</small><i class="leaf" aria-hidden="true"></i><b>maple</b></span></span>
+      <span class="lockup"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span class="word">care<b>hub</b></span><span class="endorse"><small>by</small><span class="m"><i class="leaf" aria-hidden="true"></i><b>maple</b></span></span></span>
       <span class="legal">CareHub by Maple · © 2026</span>
     </div>
   </div>

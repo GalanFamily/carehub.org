@@ -1,4 +1,4 @@
-"""Build trellis.html, carehub.html, maplecal.html and maplemed.html from index.html."""
+"""Build trellis.html, carehub.html and maplemed.html from index.html."""
 import sys, re
 repo = sys.argv[1]
 src = open(repo + "/index.html", encoding="utf-8").read()
@@ -110,8 +110,14 @@ XLATE = '''<table class="xlate">
     '''
 cb = make_body("CareHub", carehub_symbol, PIPES, word='<span class="word">care<b>hub</b></span>')
 cb = rep(cb, 'work <em>with carehub.</em>', 'work <em>with CareHub.</em>')
-# "by maple" endorsement: a divided co-brand next to the wordmark, set in Maple's own mark and ink.
-BY = '<span class="endorse"><small>by</small><i class="leaf" aria-hidden="true"></i><b>maple</b></span>'
+# "by maple" endorsement: a divided co-brand next to the wordmark, with Maple's own lockup
+# at the same size as "carehub" and a small "by" stacked above it. Also named in the hero
+# label and in the diagram's hub.
+BY = '<span class="endorse"><small>by</small><span class="m"><i class="leaf" aria-hidden="true"></i><b>maple</b></span></span>'
+cb = rep(cb, '<text class="hublbl" x="200" y="175.5">care<tspan>hub</tspan></text>',
+  '<text class="hublbl" x="200" y="171">care<tspan>hub</tspan></text><text class="hubby" x="200" y="187">by maple</text>')
+cb = rep(cb, '<div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>',
+  '<div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub<span class="byp"><span class="sep" aria-hidden="true">·</span>by Maple</span></div>')
 cb = rep(cb, '<span class="word">care<b>hub</b></span>', '<span class="word">care<b>hub</b></span>' + BY, 2)
 cb = rep(cb, 'aria-label="CareHub home"', 'aria-label="CareHub by Maple home"')
 cb = rep(cb, 'CareHub · © 2026', 'CareHub by Maple · © 2026')
@@ -125,24 +131,10 @@ open(repo + "/carehub.html", "w", encoding="utf-8").write(carehub)
 print("built carehub", len(carehub))
 
 
-# ---------- maplecal: Maple, on a mission to improve Medi-Cal ----------
+# maplecal.html is not generated here: it is a copy of the user's own reference site
+# (page code, logo and photo), kept by hand.
+
 KEEP = "\n/* Proper nouns keep their capitals inside lowercase headings. */\n.keep{text-transform:none}\n"
-mc = src
-mc = rep(mc, '<title>Maple — A nonprofit Community Care Hub</title>', '<title>Maple — On a mission to improve Medi-Cal</title>')
-mc = rep(mc, 'content="Maple is a nonprofit Community Care Hub. We support community organizations and agencies with the contracting, billing, data, and quality work Medi-Cal managed care plans require."',
-  'content="Maple is a nonprofit Community Care Hub on a mission to improve Medi-Cal, by helping the organizations people already trust take part in it."')
-mc = rep(mc, '</style>', KEEP + '</style>')
-mc = rep(mc, '<h1>whole care, for the <br><em>whole community.</em></h1>', '<h1>on a mission to <br><em>improve <span class="keep">Medi-Cal.</span></em></h1>')
-mc = rep(mc, '<p class="lede">We support community organizations and agencies with the contracting, billing, data, and quality work Medi-Cal managed care plans require.</p>',
-  '<p class="lede">Medi-Cal works best when the organizations people already trust can take part. Maple is a nonprofit Community Care Hub that supports them with the contracting, billing, data, and quality work managed care plans require.</p>')
-mc = rep(mc, '<a class="btn ghost" href="#hub">Why a Community Care Hub?</a>', '<a class="btn ghost" href="#hub">Our approach</a>')
-mc = rep(mc, '<a href="#means">Why it matters</a>', '<a href="#means">The gap</a>')
-mc = rep(mc, '<a href="#hub">Why a hub</a>', '<a href="#hub">Our approach</a>')
-mc = rep(mc, '<h2 class="first">why it <em>matters.</em></h2>', '<h2 class="first">where <span class="keep">Medi-Cal</span> <em>can do better.</em></h2>')
-mc = rep(mc, '<h2 class="first">why a community <em>care hub?</em></h2>', '<h2 class="first">our approach: <em>a community care hub.</em></h2>')
-mc = rep(mc, '<h2>work <em>with maple.</em></h2>', '<h2>improve <span class="keep">Medi-Cal</span> <em>with maple.</em></h2>')
-open(repo + "/maplecal.html", "w", encoding="utf-8").write(mc)
-print("built maplecal", len(mc))
 
 # ---------- maplemed: Maple, medicine the way it should be ----------
 MED_CSS = KEEP + """
