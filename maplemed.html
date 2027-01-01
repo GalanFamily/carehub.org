@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf6ef"><title>Maple Medicine — Medicine, we believe in.</title><meta name="description" content="Maple Medicine is a physician-led practice on a mission to make whole-person care possible for the whole community."><meta name="robots" content="noindex">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf6ef"><title>Maple Medicine — Medicine, we believe in.</title><meta name="description" content="Maple Medicine is a physician-led nonprofit on a mission to make whole-person care possible for the whole community."><meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/assets/favicon.png?v=4">
 <style>
@@ -98,24 +98,41 @@
 .story-unified .story-philosophy{margin-top:28px;scroll-margin-top:24px}
 .hub-overview{border-top:0}
 @media(max-width:760px){.story-unified{padding-block:31px}.story-unified .story-philosophy{margin-top:25px}.story-unified .story-callout{gap:13px}}
+
+/* One continuous Community Care Hub area, with consistent chapter hierarchy. */
+.hub-program{background:var(--paper);overflow:hidden}
+.hub-program .hub-overview{padding-block:68px 42px}
+.hub-program .hub-chapter{position:relative;background:transparent;color:var(--ink);padding-block:42px}
+.hub-program .hub-chapter:before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--line)}
+.hub-program .hub-chapter:not(.wrap):before{left:max(56px,calc((100% - 1250px)/2));right:max(56px,calc((100% - 1250px)/2))}
+.hub-program .hub-chapter h2{font-size:clamp(36px,4vw,54px)}
+.hub-program .hub-chapter .section-intro{margin-bottom:28px}
+.hub-program .services h2 em{color:#a64b31}
+.hub-program .services p{color:var(--body)}
+.hub-program .services .service-list,.hub-program .services .service-list>div,.hub-program .services .service-source{border-color:var(--line)}
+.hub-program .service-list span{color:#a64b31}
+.hub-program .services a:hover{color:#a64b31}
+.hub-program #california{padding-bottom:64px}
+@media(max-width:1050px){.hub-program .hub-chapter:not(.wrap):before{left:32px;right:32px}}
+@media(max-width:760px){.hub-program .hub-overview{padding-block:43px 29px}.hub-program .hub-chapter{padding-block:30px}.hub-program .hub-chapter:not(.wrap):before{left:19px;right:19px}.hub-program .hub-chapter h2{font-size:clamp(35px,8.2vw,48px)}.hub-program #california{padding-bottom:43px}}
 /* carehub.org additions */
 @media(max-width:760px){.hero>*{min-width:0}.hero-visual{min-height:0}.header nav{min-width:0}}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="header wrap"><a class="wordmark medicine-wordmark" href="#" aria-label="Maple Medicine home"><img class="wordmark-image" src="/assets/maplecal-logo.png" width="1086" height="362" alt="Maple"><span>medicine</span></a><nav aria-label="Main navigation"><a href="#story">Our story</a><a href="#hub">Community Care Hub</a><a href="#services">Services</a></nav><a class="button top-contact" href="#contact">Partner with us</a></header>
 <main id="main">
-<section class="hero wrap medicine-hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span>Our mission</p><h1>medicine,<br><em>we believe in.</em></h1><p class="hero-description">We’re physicians on a mission to build a practice where the medicine we believe in is the medicine we get to practice.</p><div class="actions"><a class="button primary" href="#story">Our story</a><a class="text-link" href="#approach">The medicine we believe in</a></div></div><div class="hero-visual"><img src="/assets/maplemed-medicine.jpg" alt="Illustrative photograph of a physician listening to a patient"></div></section>
+<section class="hero wrap medicine-hero"><div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span>Physician-led nonprofit</p><h1>medicine,<br><em>we believe in.</em></h1><p class="hero-description">We’re physicians on a mission to build a practice around the medicine we believe in — care for people, not profits.</p><div class="actions"><a class="button primary" href="#story">Our story</a><a class="text-link" href="#approach">The medicine we believe in</a></div></div><div class="hero-visual"><img src="/assets/maplemed-medicine.jpg" alt="Illustrative photograph of a physician listening to a patient"></div></section>
 <section class="why story-compact story-unified" id="story"><div class="wrap">
 <p class="eyebrow story-label">Our story</p>
 <div class="story-callout"><h2>two physicians.<br><em>one shared purpose.</em></h2>
 <p>We met in medical school at UCSF. One of us went into clinical care; the other into health care administration. We came together to build a practice that brings both perspectives to the medicine we believe in.</p></div>
 <div class="story-callout story-philosophy" id="approach"><h2>the medicine<br><em>we believe in.</em></h2>
-<p>We believe in whole-person care, for the whole community — connecting medical care with health-related social services such as housing, food and transportation to address what really keeps people healthy, including those served by Medi-Cal.</p></div>
+<p>We believe in whole-person care, for the whole community — connecting medical care with health-related social services such as housing, food and transportation to address what really keeps people healthy.</p></div>
 </div></section>
-<section class="section wrap hub-overview" id="hub">
-<div class="section-intro"><div><p class="eyebrow hub-kicker">Made possible through</p><h2>Maple Community<br><em>Care Hub.</em></h2></div><div><p>We support community-based organizations and agencies delivering whole-person care, including the clinical and administrative work Medi-Cal managed care plans require.</p><a class="text-link" href="#services">How we support our partners</a></div></div>
-</section>
-<section id="why" class="why section">
+<section class="hub-program" aria-label="Maple Community Care Hub"><div class="section wrap hub-overview" id="hub">
+<div class="section-intro"><div><p class="eyebrow hub-kicker">Made possible through</p><h2>Maple Community<br><em>Care Hub.</em></h2></div><div><p>As a nonprofit Community Care Hub, we support community-based organizations and agencies delivering whole-person care, including the clinical and administrative work Medi-Cal managed care plans require.</p><a class="text-link" href="#services">How we support our partners</a></div></div>
+</div>
+<div id="why" class="hub-chapter section">
 <div class="wrap">
 <div class="section-intro"><h2>bridge <em>the gap.</em></h2><p>Meeting people “where they are” is best done by community-based organizations and agencies already embedded where they live and work. Those same organizations face the highest barriers to taking part in Medi-Cal. A Community Care Hub lowers them.</p></div>
 <div class="audiences">
@@ -124,8 +141,8 @@
 <article><span class="audience-mark plans" aria-hidden="true"><i></i><i></i><i></i></span><h3>For health plans and public partners</h3><p>Whole person care, through a provider network that meets the needs of culturally, linguistically, and geographically diverse communities.</p></article>
 </div>
 </div>
-</section>
-<section id="what-is-hub" class="section hub wrap">
+</div>
+<div id="what-is-hub" class="hub-chapter section hub wrap">
 <div class="section-intro"><h2>what is a community<br><em>care hub?</em></h2><p>Emerging Medi-Cal Community Care Hubs can serve as a <strong>bridge</strong> between the health care system and community-based organizations.</p></div>
 <div class="bridge" aria-label="Community Care Hub connects managed care plans and community-based organizations">
 <div class="bridge-end"><span class="bridge-icon health" aria-hidden="true">+</span><span>Health care system</span><small>Managed care plans</small></div>
@@ -140,10 +157,10 @@
 <li><div><p>Hubs are intermediaries between Medi-Cal managed care plans and the community organizations and providers that address health-related social needs.</p><p class="source"><strong>California Department of Health Care Services.</strong> <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener noreferrer"><cite>The MCP-Hub Toolkit: A Resource for MCPs and CalAIM Providers</cite></a>.</p></div></li>
 <li><div><p>“[Hubs] have created the opportunity for many Medi-Cal members to … receive new and expanded services through organizations they already trust.”</p><p class="source"><strong>California Health Care Foundation.</strong> <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener noreferrer"><cite>Exploring Emerging Medi-Cal Community Care Hubs</cite></a>. October 2024.</p></div></li>
 </ol>
-</section>
-<section class="services section" id="services">
-<div class="wrap services-grid"><div><p class="eyebrow light"><span class="eyebrow-dot"></span>Services</p><h2>Supporting our<br><em>community partners.</em></h2><p>Community partners can work through the hub's contracts or hold their own. Either way, the hub supports them in meeting programmatic, clinical, and administrative requirements.</p></div><div class="service-list"><div><span>01</span><h3>Contracting and network management</h3></div><div><span>02</span><h3>Payment operations</h3></div><div><span>03</span><h3>Data and reporting</h3></div><div><span>04</span><h3>Performance and quality</h3></div></div><p class="service-source">Hub functions as described in <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener noreferrer"><cite>The MCP-Hub Toolkit</cite></a>, developed with the California Department of Health Care Services, and in <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener noreferrer"><cite>Exploring Emerging Medi-Cal Community Care Hubs</cite></a>, California Health Care Foundation.</p></div>
-</section>
-<section class="section california wrap" id="california"><div><p class="eyebrow"><span class="eyebrow-dot"></span>In California</p><h2>built on programs<br><em>already in place.</em></h2><p>A key goal of CalAIM is a more person-centered and equitable health system. Nonprofit hubs in California often form to support a specific population through one of the Medi-Cal benefits below.</p></div><ul class="benefits"><li>Enhanced Care Management</li><li>Community Supports</li><li>Community Health Worker services</li><li>Doula services</li></ul></section>
+</div>
+<div class="hub-chapter services section" id="services">
+<div class="wrap services-grid"><div><p class="eyebrow"><span class="eyebrow-dot"></span>Services</p><h2>Supporting our<br><em>community partners.</em></h2><p>Community partners can work through the hub's contracts or hold their own. Either way, the hub supports them in meeting programmatic, clinical, and administrative requirements.</p></div><div class="service-list"><div><span>01</span><h3>Contracting and network management</h3></div><div><span>02</span><h3>Payment operations</h3></div><div><span>03</span><h3>Data and reporting</h3></div><div><span>04</span><h3>Performance and quality</h3></div></div><p class="service-source">Hub functions as described in <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener noreferrer"><cite>The MCP-Hub Toolkit</cite></a>, developed with the California Department of Health Care Services, and in <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener noreferrer"><cite>Exploring Emerging Medi-Cal Community Care Hubs</cite></a>, California Health Care Foundation.</p></div>
+</div>
+<div class="hub-chapter section california wrap" id="california"><div><p class="eyebrow"><span class="eyebrow-dot"></span>In California</p><h2>built on programs<br><em>already in place.</em></h2><p>A key goal of CalAIM is a more person-centered and equitable health system. Nonprofit hubs in California often form to support a specific population through one of the Medi-Cal benefits below.</p></div><ul class="benefits"><li>Enhanced Care Management</li><li>Community Supports</li><li>Community Health Worker services</li><li>Doula services</li></ul></div></section>
 <section class="contact" id="contact"><div class="wrap contact-inner"><div class="partner-message"><h2>partner <em>with Maple.</em></h2><p>We welcome community organizations, public agencies and health plans working to make whole-person care possible through Medi-Cal.</p></div><div class="contact-details"><a class="email" href="mailto:partners@maplemed.org">partners@maplemed.org</a><a class="phone" href="tel:+16506145651">(650) 614-5651</a><p>Fax (650) 689-4568</p></div></div></section>
 </main><footer class="page-footer wrap"><a class="wordmark medicine-wordmark" href="#" aria-label="Maple Medicine home"><img class="wordmark-image" src="/assets/maplecal-logo.png" width="1086" height="362" alt="Maple"><span>medicine</span></a><span>Medicine, we believe in.</span></footer></body></html>
