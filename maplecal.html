@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maple — On a mission to improve Medi-Cal</title>
+<meta name="description" content="Maple is a nonprofit Community Care Hub on a mission to improve Medi-Cal, by helping the organizations people already trust take part in it." />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=4">
+<link rel="apple-touch-icon" href="/assets/favicon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B1810;--paper:#FAF6F0;--paper-2:#F4ECE0;--warm:#FFFBF5;--maple:#A8341A;--maple-deep:#6B1F0E;--cream:#F8E9D0;--amber-soft:#F4C99F;--line:#E7E0D6;--muted:#57534e;--quiet:#8A7F74}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+.inner{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+a{color:var(--maple-deep)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--maple);outline-offset:3px}
+::selection{background:var(--amber-soft);color:var(--maple-deep)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.leaf{display:inline-block;flex:none;background:var(--maple);-webkit-mask:url('/assets/maple-icon.png') center/contain no-repeat;mask:url('/assets/maple-icon.png') center/contain no-repeat}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--maple)}
+.eyebrow.quiet{color:var(--quiet)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn.solid{background:var(--maple-deep);color:#fff}.btn.solid:hover{background:var(--maple)}
+.btn.ghost{border:1px solid #D6CFC4;color:var(--ink);background:rgba(255,255,255,.7)}.btn.ghost:hover{border-color:var(--ink)}
+.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--cream)}
+.btn.line{border:1px solid rgba(255,255,255,.4);color:#fff}.btn.line:hover{border-color:#fff}
+
+/* Header */
+.top{position:sticky;top:0;z-index:10;background:rgba(250,246,240,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.lockup .leaf{width:30px;height:30px}
+.word{font-weight:700;font-size:23px;line-height:1;letter-spacing:-.01em}
+.word sup{font-size:.42em;vertical-align:super}
+.top nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+.top nav a{color:var(--ink);text-decoration:none}.top nav a:hover{color:var(--maple)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 64px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 15% 0%,rgba(244,201,159,.45),transparent 70%)}
+.hero .inner{position:relative}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line);font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--maple-deep)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--maple)}
+h1{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;text-transform:lowercase;font-size:clamp(44px,8vw,104px);line-height:.95;letter-spacing:-.025em;margin-top:26px}
+h1 em,h2 em{font-style:italic;color:var(--maple)}
+.lede{margin-top:30px;max-width:34em;font-size:clamp(19px,1.9vw,23px);line-height:1.55;color:#44403c}
+.lede b{font-weight:600;color:var(--maple)}
+.hero .actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* Sections */
+section{padding:56px 0}
+section.tint{background:var(--paper-2)}
+section.warm{background:var(--warm)}
+h2{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;text-transform:lowercase;font-size:clamp(32px,4.6vw,58px);line-height:.98;letter-spacing:-.02em;margin-top:14px}
+h2.first{margin-top:0}
+.intro{margin-top:18px;max-width:42em;font-size:17px;color:var(--muted)}
+
+.num{font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;font-size:22px;color:var(--maple);line-height:1}
+
+/* Definition */
+.lead.bridge b{font-weight:600;color:var(--maple)}
+.callout{position:relative;overflow:hidden;margin:32px 0 0;background:var(--paper-2);border-left:3px solid var(--maple);border-radius:0 20px 20px 0;padding:clamp(26px,4vw,48px)}
+.callout > p{position:relative;max-width:40em;font-size:clamp(17px,1.6vw,19.5px);line-height:1.6;color:var(--ink)}
+.qmark{position:absolute;left:18px;top:-18px;font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:700;font-size:150px;line-height:1;color:var(--maple);opacity:.09;pointer-events:none}
+.callout .src{position:relative;display:flex;align-items:baseline;gap:12px;margin-top:22px}
+.callout .rule{width:28px;height:1px;background:#a8a29e;flex:none;transform:translateY(-4px)}
+.callout cite{font-style:normal;font-size:14px;line-height:1.45;color:#57534e}
+.callout cite b{font-weight:700;color:var(--ink)}
+.callout cite a{color:inherit;font-style:italic}
+.callout cite a:hover{color:var(--maple)}
+.callout > p.key{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.refs{list-style:none;margin:36px 0 0;padding:0;max-width:52em;counter-reset:ref}
+.refs li{counter-increment:ref;display:grid;grid-template-columns:2.1rem 1fr;padding:16px 0;border-top:1px solid rgba(43,24,16,.12)}
+.refs li::before{content:counter(ref);font-size:12px;font-weight:600;color:var(--maple);line-height:1.9}
+.refs li > *{grid-column:2}
+.refs p{font-size:15px;line-height:1.55;color:#44403c}
+.refs cite{display:block;margin-top:6px;font-style:normal;font-size:13px;line-height:1.5;color:var(--quiet)}
+.refs cite b{font-weight:700;color:var(--ink)}
+.refs cite a{color:var(--quiet);font-style:italic}
+.refs cite a:hover{color:var(--maple)}
+
+/* Services */
+h2 + .lead{margin-top:26px}
+.lead{margin-top:16px;max-width:36em;font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:#44403c}
+.note{margin-top:22px;font-size:13.5px;color:var(--quiet);max-width:60em}
+.note a{color:var(--quiet)}.note a:hover{color:var(--maple)}
+.four{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:32px;max-width:46em}
+.fn{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid rgba(43,24,16,.12)}
+.fn h3{font-size:15.5px;font-weight:500;line-height:1.3}
+.fn .num{font-size:15px;flex:none;width:1.6em}
+
+/* Audiences */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.aud{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.aud .eyebrow{font-size:10px}
+.aud p{margin-top:8px;font-size:15px;line-height:1.5;color:#44403c}
+
+/* California */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600;color:#57534e;background:rgba(168,52,26,.05);border:1px solid rgba(168,52,26,.18)}
+
+/* Contact */
+footer{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:60px 0 32px}
+footer .mark{position:absolute;width:360px;height:360px;right:-80px;top:-90px;opacity:.05;transform:rotate(25deg);background:var(--amber-soft);pointer-events:none}
+footer h2{margin:0 0 30px;font-size:clamp(38px,5.6vw,72px)}
+footer h2 em{color:var(--amber-soft)}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.contact .btn{padding:12px 22px;font-size:15px}
+.fax{font-size:15px;color:#d6d3d1}
+.base{margin-top:64px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.base .lockup{color:#fff}.base .leaf{background:var(--cream);width:24px;height:24px}.base .word{font-size:19px}
+.legal{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#a8a29e}
+
+@media (max-width:960px){
+  .trio{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .top nav{display:none}
+  .hero{padding:52px 0 44px}
+  section{padding:44px 0}
+  .four{grid-template-columns:1fr}
+  footer{padding:48px 0 28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Proper nouns keep their capitals inside lowercase headings. */
+.keep{text-transform:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <a class="lockup" href="#top" aria-label="Maple home"><span class="leaf" aria-hidden="true"></span><span class="word">maple<sup>™</sup></span></a>
+    <nav aria-label="Sections">
+      <a href="#means">The gap</a>
+      <a href="#hub">Our approach</a>
+      <a href="#services">Services</a>
+      <a href="#california">In California</a>
+    </nav>
+    <a class="btn solid" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="inner">
+    <div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>
+    <h1>on a mission to <br><em>improve <span class="keep">Medi-Cal.</span></em></h1>
+    <p class="lede">Medi-Cal works best when the organizations people already trust can take part. Maple is a nonprofit Community Care Hub that supports them with the contracting, billing, data, and quality work managed care plans require.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:partners@carehub.org">Contact us</a>
+      <a class="btn ghost" href="#hub">Our approach</a>
+    </div>
+  </div>
+</div>
+
+<section id="means" class="warm">
+  <div class="inner">
+    <h2 class="first">where <span class="keep">Medi-Cal</span> <em>can do better.</em></h2>
+    <p class="lead">Meeting people “where they are” is best done by organizations already embedded where they live and work. Those same organizations face the highest barriers to taking part in Medi-Cal. A Community Care Hub lowers them.</p>
+    <div class="trio">
+      <div class="aud"><div class="eyebrow">For residents</div><p>Continuity with the providers they know, and new services through organizations they already trust.</p></div>
+      <div class="aud"><div class="eyebrow">For community partners</div><p>Lower administrative barriers and risk, with support through the move from grant funding into Medi-Cal.</p></div>
+      <div class="aud"><div class="eyebrow">For health plans and public partners</div><p>Whole person care, through a provider network that meets the needs of culturally, linguistically, and geographically diverse communities.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hub">
+  <div class="inner">
+    <h2 class="first">our approach: <em>a community care hub.</em></h2>
+    <p class="lead bridge">Emerging Medi-Cal Community Care Hubs can serve as a <b>bridge</b> between the health care system and community-based organizations.</p>
+    <blockquote class="callout" cite="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf">
+      <span class="qmark" aria-hidden="true">“</span>
+      <p>“Partnering with Hubs can create operational efficiencies for MCPs and Providers, expand Networks by enabling community-based, diverse Providers to participate in Medi-Cal, and support coordinated delivery of Medi-Cal benefits.”</p>
+      <div class="src"><span class="rule" aria-hidden="true"></span><cite>Source: <b>California Department of Health Care Services</b>, <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit: A Resource for MCPs and CalAIM Providers</a></cite></div>
+      <p class="key">MCPs: managed care plans.</p>
+    </blockquote>
+
+    <ol class="refs">
+      <li>
+        <p>Hubs serve as “a single point of contact” between health care payers and providers and a network of community-based organizations.</p>
+        <cite><b>U.S. Department of Health and Human Services</b>, Office of the Assistant Secretary for Planning and Evaluation. <a href="https://aspe.hhs.gov/reports/community-care-hubs" target="_blank" rel="noopener">Community Care Hubs: A Promising Model for Health and Social Care Coordination</a>. November 2023.</cite>
+      </li>
+      <li>
+        <p>Hubs are intermediaries between Medi-Cal managed care plans and the community organizations and providers that address health-related social needs.</p>
+        <cite><b>California Department of Health Care Services</b>. <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit: A Resource for MCPs and CalAIM Providers</a>.</cite>
+      </li>
+      <li>
+        <p>“[Hubs] have created the opportunity for many Medi-Cal members to … receive new and expanded services through organizations they already trust.”</p>
+        <cite><b>California Health Care Foundation</b>. <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs</a>. October 2024.</cite>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="services" class="warm">
+  <div class="inner">
+    <div class="eyebrow">Services</div>
+    <p class="lead">Community partners can work through the hub's contracts or hold their own. Either way, the hub supports them in meeting programmatic, clinical, and administrative requirements.</p>
+
+    <div class="four">
+      <div class="fn"><div class="num">01</div><h3>Contracting and network management</h3></div>
+      <div class="fn"><div class="num">02</div><h3>Payment operations</h3></div>
+      <div class="fn"><div class="num">03</div><h3>Data and reporting</h3></div>
+      <div class="fn"><div class="num">04</div><h3>Performance and quality</h3></div>
+    </div>
+    <p class="note">Hub functions as described in <a href="https://www.dhcs.ca.gov/wp-content/uploads/2026/06/MCP-Hub-Toolkit_e155f8.pdf" target="_blank" rel="noopener">The MCP-Hub Toolkit</a>, developed with the California Department of Health Care Services, and in <a href="https://www.chcf.org/wp-content/uploads/2024/10/ExploringEmergingMediCalCommunityCareHubs2024.pdf" target="_blank" rel="noopener">Exploring Emerging Medi-Cal Community Care Hubs</a>, California Health Care Foundation.</p>
+  </div>
+</section>
+
+<section id="california" class="tint">
+  <div class="inner">
+    <div class="eyebrow">In California</div>
+    <h2>built on programs <em>already in place.</em></h2>
+    <p class="intro">A key goal of CalAIM is a more person-centered and equitable health system. Nonprofit hubs in California often form to support a specific population through one of the Medi-Cal benefits below.</p>
+    <div class="chips">
+      <span class="chip">Enhanced Care Management</span>
+      <span class="chip">Community Supports</span>
+      <span class="chip">Community Health Worker services</span>
+      <span class="chip">Doula services</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <span class="leaf mark" aria-hidden="true"></span>
+  <div class="inner">
+    <h2>improve <span class="keep">Medi-Cal</span> <em>with maple.</em></h2>
+    <div class="contact">
+      <a class="btn light" href="mailto:partners@carehub.org">partners@carehub.org</a>
+      <a class="btn line" href="tel:+16506145651">(650) 614-5651</a>
+      <span class="fax">Fax (650) 689-4568</span>
+    </div>
+    <div class="base">
+      <span class="lockup"><span class="leaf" aria-hidden="true"></span><span class="word">maple<sup>™</sup></span></span>
+      <span class="legal">Maple · © 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

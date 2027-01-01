@@ -1,4 +1,4 @@
-"""Build trellis.html and carehub.html from index.html's body copy plus a brand head."""
+"""Build trellis.html, carehub.html, maplecal.html and maplemed.html from index.html."""
 import sys, re
 repo = sys.argv[1]
 src = open(repo + "/index.html", encoding="utf-8").read()
@@ -110,16 +110,145 @@ XLATE = '''<table class="xlate">
     '''
 cb = make_body("CareHub", carehub_symbol, PIPES, word='<span class="word">care<b>hub</b></span>')
 cb = rep(cb, 'work <em>with carehub.</em>', 'work <em>with CareHub.</em>')
-# "by maple" endorsement sits beside the hero pill (not on the logo) and in the footer line.
-BY = '<span class="by">by <i class="leaf" aria-hidden="true"></i><b>maple</b></span>'
-cb = rep(cb, '<div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>',
-  '<div class="pillrow"><div class="pill"><i aria-hidden="true"></i>Nonprofit Community Care Hub</div>%s</div>' % BY)
+# "by maple" endorsement: a divided co-brand next to the wordmark, set in Maple's own mark and ink.
+BY = '<span class="endorse"><small>by</small><i class="leaf" aria-hidden="true"></i><b>maple</b></span>'
+cb = rep(cb, '<span class="word">care<b>hub</b></span>', '<span class="word">care<b>hub</b></span>' + BY, 2)
+cb = rep(cb, 'aria-label="CareHub home"', 'aria-label="CareHub by Maple home"')
 cb = rep(cb, 'CareHub · © 2026', 'CareHub by Maple · © 2026')
 cb = rep(cb, '<h1>whole care, for the <br><em>whole community.</em></h1>', '<h1>Managed care, <br><em>translated.</em></h1>')
 a, z = cb.index('<div class="four">'), cb.index('<p class="note">')
 cb = cb[:a] + XLATE + cb[z:]
-carehub = head("CareHub", "carehub-icon.svg",
+carehub = head("CareHub by Maple", "carehub-icon.svg",
   "https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap",
   open(sys.argv[2] + "/carehub.css", encoding="utf-8").read() + BASE) + cb
 open(repo + "/carehub.html", "w", encoding="utf-8").write(carehub)
 print("built carehub", len(carehub))
+
+
+# ---------- maplecal: Maple, on a mission to improve Medi-Cal ----------
+KEEP = "\n/* Proper nouns keep their capitals inside lowercase headings. */\n.keep{text-transform:none}\n"
+mc = src
+mc = rep(mc, '<title>Maple — A nonprofit Community Care Hub</title>', '<title>Maple — On a mission to improve Medi-Cal</title>')
+mc = rep(mc, 'content="Maple is a nonprofit Community Care Hub. We support community organizations and agencies with the contracting, billing, data, and quality work Medi-Cal managed care plans require."',
+  'content="Maple is a nonprofit Community Care Hub on a mission to improve Medi-Cal, by helping the organizations people already trust take part in it."')
+mc = rep(mc, '</style>', KEEP + '</style>')
+mc = rep(mc, '<h1>whole care, for the <br><em>whole community.</em></h1>', '<h1>on a mission to <br><em>improve <span class="keep">Medi-Cal.</span></em></h1>')
+mc = rep(mc, '<p class="lede">We support community organizations and agencies with the contracting, billing, data, and quality work Medi-Cal managed care plans require.</p>',
+  '<p class="lede">Medi-Cal works best when the organizations people already trust can take part. Maple is a nonprofit Community Care Hub that supports them with the contracting, billing, data, and quality work managed care plans require.</p>')
+mc = rep(mc, '<a class="btn ghost" href="#hub">Why a Community Care Hub?</a>', '<a class="btn ghost" href="#hub">Our approach</a>')
+mc = rep(mc, '<a href="#means">Why it matters</a>', '<a href="#means">The gap</a>')
+mc = rep(mc, '<a href="#hub">Why a hub</a>', '<a href="#hub">Our approach</a>')
+mc = rep(mc, '<h2 class="first">why it <em>matters.</em></h2>', '<h2 class="first">where <span class="keep">Medi-Cal</span> <em>can do better.</em></h2>')
+mc = rep(mc, '<h2 class="first">why a community <em>care hub?</em></h2>', '<h2 class="first">our approach: <em>a community care hub.</em></h2>')
+mc = rep(mc, '<h2>work <em>with maple.</em></h2>', '<h2>improve <span class="keep">Medi-Cal</span> <em>with maple.</em></h2>')
+open(repo + "/maplecal.html", "w", encoding="utf-8").write(mc)
+print("built maplecal", len(mc))
+
+# ---------- maplemed: Maple, medicine the way it should be ----------
+MED_CSS = KEEP + """
+/* maplemed */
+.story{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+.story li{position:relative;border-top:1px solid rgba(43,24,16,.2);padding:20px 0 0}
+.story li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--maple)}
+.story h3{margin-top:12px;font-size:19px;font-weight:600;line-height:1.25}
+.story p{margin-top:8px;font-size:16px;line-height:1.55;color:#44403c}
+.story + .lead{margin-top:38px;max-width:30em;color:var(--ink);font-weight:500}
+.state{position:relative;overflow:hidden;margin:32px 0 0;background:var(--ink);color:#fff;border-radius:20px;padding:clamp(28px,4.6vw,56px)}
+.state .leaf{position:absolute;width:260px;height:260px;right:-50px;top:-60px;opacity:.07;transform:rotate(25deg);background:var(--amber-soft)}
+.state p{position:relative;max-width:20em;font-family:'Fraunces',Georgia,serif;font-variation-settings:"opsz" 144;font-weight:500;text-transform:lowercase;font-size:clamp(25px,3.2vw,40px);line-height:1.12;letter-spacing:-.015em}
+.state em{font-style:italic;font-weight:700;color:var(--amber-soft)}
+.aud h3{margin-top:8px;font-size:17px;font-weight:600;line-height:1.3}
+.aud cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;line-height:1.45;color:var(--quiet)}
+.aud cite a{color:var(--quiet)}.aud cite a:hover{color:var(--maple)}
+@media (max-width:720px){.story{grid-template-columns:1fr;gap:26px 0}}
+"""
+md_head = src[:src.index("<body>")]
+md_head = rep(md_head, '<title>Maple — A nonprofit Community Care Hub</title>', '<title>Maple — Medicine, the way it should be</title>')
+md_head = rep(md_head, 'content="Maple is a nonprofit Community Care Hub. We support community organizations and agencies with the contracting, billing, data, and quality work Medi-Cal managed care plans require."',
+  'content="Maple is a practice two physicians built around the medicine they believe in: a physician and a community health worker, caring for people they know."')
+md_head = rep(md_head, '</style>', MED_CSS + '</style>')
+LOCK = '<span class="leaf" aria-hidden="true"></span><span class="word">maple<sup>™</sup></span>'
+md_body = f"""<body>
+
+<header class="top">
+  <div class="inner">
+    <a class="lockup" href="#top" aria-label="Maple home">{LOCK}</a>
+    <nav aria-label="Sections">
+      <a href="#story">Our story</a>
+      <a href="#practice">The practice</a>
+      <a href="#hub">Community Care Hub</a>
+    </nav>
+    <a class="btn solid" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="inner">
+    <div class="pill"><i aria-hidden="true"></i>Physician-founded nonprofit</div>
+    <h1>medicine, <br><em>the way it should be.</em></h1>
+    <p class="lede">Maple is a practice two physicians built around the medicine they believe in: a physician and a community health worker, caring for people they know.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:partners@carehub.org">Contact us</a>
+      <a class="btn ghost" href="#story">Our story</a>
+    </div>
+  </div>
+</div>
+
+<section id="story" class="warm">
+  <div class="inner">
+    <h2 class="first">two physicians, <em>one practice.</em></h2>
+    <ol class="story">
+      <li><div class="num">01</div><h3>They met at UCSF</h3><p>Two physicians met in medical school at UCSF.</p></li>
+      <li><div class="num">02</div><h3>They took two paths</h3><p>One went into clinical care. The other went into health care administration.</p></li>
+      <li><div class="num">03</div><h3>They built one practice</h3><p>They came back together to build a practice around the medicine, and the practice of medicine, they believe in.</p></li>
+    </ol>
+    <p class="lead">One knows the exam room. The other knows the system around it. Maple is what they built together.</p>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="inner">
+    <div class="eyebrow">The practice</div>
+    <h2>the way we want <em>to practice.</em></h2>
+    <div class="state"><span class="leaf" aria-hidden="true"></span><p>a return to an older model of care with modern resources, <em>rooted in connection.</em></p></div>
+    <div class="trio">
+      <div class="aud"><div class="eyebrow">People who know you</div><p>A physician and a community health worker, caring for people they know.</p></div>
+      <div class="aud"><div class="eyebrow">The whole person</div><p>“The coordination of health, behavioral health, and social services in a patient-centered manner.”</p><cite>California Department of Health Care Services, <a href="https://www.dhcs.ca.gov/services/whole-person-care-pilots/" target="_blank" rel="noopener">Whole Person Care</a></cite></div>
+      <div class="aud"><div class="eyebrow">Between visits</div><p>Support for scheduling, rides to visits, and medication refills, so people stay connected to care.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hub" class="tint">
+  <div class="inner">
+    <div class="eyebrow">Beyond our own practice</div>
+    <h2>a nonprofit <em>community care hub.</em></h2>
+    <p class="intro">Maple also supports community organizations and agencies with the contracting, billing, data, and quality work <span class="keep">Medi-Cal</span> managed care plans require, so more people get care from organizations they already trust.</p>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <span class="leaf mark" aria-hidden="true"></span>
+  <div class="inner">
+    <h2>work <em>with maple.</em></h2>
+    <div class="contact">
+      <a class="btn light" href="mailto:partners@carehub.org">partners@carehub.org</a>
+      <a class="btn line" href="tel:+16506145651">(650) 614-5651</a>
+      <span class="fax">Fax (650) 689-4568</span>
+    </div>
+    <div class="base">
+      <span class="lockup">{LOCK}</span>
+      <span class="legal">Maple · © 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+"""
+open(repo + "/maplemed.html", "w", encoding="utf-8").write(md_head + md_body)
+print("built maplemed", len(md_head + md_body))
