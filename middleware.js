@@ -6,7 +6,7 @@
 // point HOLDING at it and add it to OPEN to bring it back.) Every other host (dev.carehub.org, preview
 // deployments, anything unexpected) requires HTTP Basic auth with the password
 // in the DEV_GATE_PASSWORD environment variable, and is refused if it is unset.
-// mingo, trellis, hub, maplecal and maplemed .carehub.org are studies of the dev page:
+// mingo, trellis, hub, maplecal, maplemed and maplehub .carehub.org are studies of the dev page:
 // behind the same password, each showing its own page at "/".
 export const config = { matcher: "/:path*" };
 
@@ -20,6 +20,7 @@ const BRAND = {
   "hub.carehub.org": "/carehub.html",
   "maplecal.carehub.org": "/maplecal.html",
   "maplemed.carehub.org": "/maplemed.html",
+  "maplehub.carehub.org": "/maplehub.html",
 };
 
 // Public hostnames that forward to maple.carehub.org for now.
